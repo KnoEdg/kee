@@ -6,6 +6,41 @@ KEE follows Semantic Versioning 2.0.0 with a stricter pre-1.0 compatibility prom
 
 This changelog is informative release guidance. Normative force remains in the published specification and in the Accepted / Normative profiles.
 
+## [0.14.0] — 2026-12-16
+
+Published specification: [`docs/specs/KEE-Specification-v0.14.0.md`](docs/specs/KEE-Specification-v0.14.0.md), with its informative annexes [`docs/specs/KEE-Specification-v0.14.0-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.0-release-governance-annex.md) (Annex A) and [`docs/specs/KEE-Specification-v0.14.0-eidos-annex.md`](docs/specs/KEE-Specification-v0.14.0-eidos-annex.md) (Annex B).
+Published public API: [`normative-api/v0.14.0.json`](normative-api/v0.14.0.json).
+
+Backward-compatible MINOR release. It carries everything since v0.11.0. Version 0.12.0 was prepared and not released, and 0.13.0 named a closed experiment, so neither number is published; their content is in this release.
+
+### Added
+
+- **The Governance Transition Profile is Accepted / Normative.** A record of a governed change, with its responsible agent, authority, rationale and time, now binds a claimant. Profile status is listed in [`docs/profiles/README.md`](docs/profiles/README.md).
+- **Two contradiction-cause values**, `CausePending` and `CauseUndetermined`, in [`schemas/skos/contradiction-types.ttl`](schemas/skos/contradiction-types.ttl), and a pattern for recording comparison outcomes between artifacts (Contradiction Records Profile, Draft / Non-Normative).
+- **The decision-section-role scheme**, [`schemas/skos/decision-section-role.ttl`](schemas/skos/decision-section-role.ttl), seven concepts used on a decision record's sections (Decision Profile, Draft).
+- **Annex B**, the Eidos Framework Specification, carried as an informative annex. It creates no obligation on a KEE implementation.
+- **Reporting-only lifecycle guards** on the three Accepted / Normative profiles (Assertion Metadata, Scientific Claim, Software Engineering), at `sh:Warning`. No conformance outcome changes.
+- Fixtures for the guards and for the review-status rejection, listed in [`fixtures/README.md`](fixtures/README.md).
+
+### Changed
+
+- **Conformance-behaviour change (Section 9.2).** The composed review-status shape, [`shacl/governance-record-review-status-constraints.ttl`](shacl/governance-record-review-status-constraints.ttl), now rejects (`sh:Violation`) a generic `https://w3id.org/kee/lifecycle#` value on the four governance-record classes. v0.11.0 announced this as its last dual-read version. The fixture for it moves from `fixtures/warning/` to `fixtures/invalid/`.
+- **Conformance-behaviour change (Section 8.1).** The Contradiction Records Profile reports the legacy `kee:profileConformance` carrier at `sh:Warning`. Draft / Non-Normative profile.
+- **Conformance-behaviour change (Section 10).** The Decision Profile's context and rationale checks are met by section roles and standard carriers as well as by the legacy annotation. The change only removes warnings. Draft profile.
+- Shape-contract version moves to 0.14.0, declared by the public-API manifest alone.
+
+### Known weaknesses
+
+- **One consumer.** The new values, the comparison pattern and the section-role scheme were each decided from one downstream pack of the same steward.
+- **The Governance Transition promotion rests on thin evidence:** one producer, from the same steward as the reference validator.
+- **Some identifiers do not resolve.** The version identifiers from v0.10.0 to v0.14.0, the three namespaces added at v0.11.0 and the decision-section-role namespace return no RDF. Section 18.7 states which identifiers resolve.
+
+### Compatibility
+
+- An implementation that conformed to v0.11.0 still conforms, unless it claims the Governance Transition Profile (which now binds a claimant), or claims one of the four review-status profiles and wrote a generic review-status value.
+- No KEE-owned class or property is added, removed or renamed. No Capability Level changes.
+- The v0.11.0, v0.10.0 and v0.9.2 specification and manifest files are retained on this surface.
+
 ## [0.11.0] — 2026-10-12
 
 Published specification: [`docs/specs/KEE-Specification-v0.11.0.md`](docs/specs/KEE-Specification-v0.11.0.md), with its informative annex [`docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md`](docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md).

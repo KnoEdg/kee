@@ -28,7 +28,7 @@ Expected: `Conforms: True`. The `-w --allow-infos` flags matter: KEE counts only
 
 **See it on real data**
 
-The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no v0.11.0 conformance claim for them.
+The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no v0.14.0 conformance claim for them.
 
 **Ask or contribute**
 
@@ -339,23 +339,27 @@ Full documentation index: [`docs/`](docs/). Conceptual overview and tree diagram
 
 ## Current release
 
-**KEE v0.11.0**
+**KEE v0.14.0**
 
-Status: **Published Normative Baseline**
+Status: **Normative Baseline**, released 2026-12-16. v0.12.0 was cut and not released; its content is carried by v0.14.0.
 
 What this release changed, and its SemVer classification, are recorded in the release history linked below.
 
 Current normative specification:
 
-[`docs/specs/KEE-Specification-v0.11.0.md`](docs/specs/KEE-Specification-v0.11.0.md)
+[`docs/specs/KEE-Specification-v0.14.0.md`](docs/specs/KEE-Specification-v0.14.0.md)
 
 Informative annex (the project's release-process text, moved out of the specification):
 
-[`docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md`](docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md)
+[`docs/specs/KEE-Specification-v0.14.0-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.0-release-governance-annex.md)
+
+Informative annex (the Eidos Framework Specification, carried without change):
+
+[`docs/specs/KEE-Specification-v0.14.0-eidos-annex.md`](docs/specs/KEE-Specification-v0.14.0-eidos-annex.md)
 
 Public normative API:
 
-[`normative-api/v0.11.0.json`](normative-api/v0.11.0.json)
+[`normative-api/v0.14.0.json`](normative-api/v0.14.0.json)
 
 Release history:
 
@@ -397,7 +401,7 @@ curl -H 'Accept: text/turtle'        https://w3id.org/kee/   # vocab/kee.ttl
 curl -H 'Accept: application/ld+json' https://w3id.org/kee/   # context/kee-context.jsonld
 ```
 
-Which identifiers resolve to RDF is stated by the specification, Section 18.7, and this page claims no more than it does. As re-verified on 2026-10-12: the base identifier content-negotiates as shown above; the artifact and confidence namespaces, the five profile-specific lifecycle namespaces and the two local vocabulary namespaces that v0.10.0 carried each resolve to their published SKOS concept scheme by one unconditional redirect, whatever media type is requested; those RDF documents are served under `text/plain`, so parse them as Turtle on the strength of the published format rather than of the served media type; the generic `https://w3id.org/kee/lifecycle` namespace and the profile identifiers (`https://w3id.org/kee/profile`) redirect to human-readable pages of this repository; and the three namespaces added at v0.11.0 (`https://w3id.org/kee/lifecycle/governance-record`, `https://w3id.org/kee/vocab/query-time-dimension` and `https://w3id.org/kee/vocab/retrieval-eligibility`) are registration pending and do not resolve. A consumer needing a machine-readable definition for a namespace that does not resolve to RDF reads the corresponding SKOS scheme or shape graph from this repository directly.
+Which identifiers resolve to RDF is stated by the specification, Section 18.7, and this page claims no more than it does. As re-verified on 2026-10-12: the base identifier content-negotiates as shown above; the artifact and confidence namespaces, the five profile-specific lifecycle namespaces and the two local vocabulary namespaces that v0.10.0 carried each resolve to their published SKOS concept scheme by one unconditional redirect, whatever media type is requested; those RDF documents are served under `text/plain`, so parse them as Turtle on the strength of the published format rather than of the served media type; the generic `https://w3id.org/kee/lifecycle` namespace and the profile identifiers (`https://w3id.org/kee/profile`) redirect to human-readable pages of this repository; and the three namespaces added at v0.11.0 (`https://w3id.org/kee/lifecycle/governance-record`, `https://w3id.org/kee/vocab/query-time-dimension` and `https://w3id.org/kee/vocab/retrieval-eligibility`) are registration pending and do not resolve (re-checked on 2026-10-21). The decision-section-role namespace added at v0.14.0 (`https://w3id.org/kee/vocab/decision-section-role`) has no redirect requested yet. A consumer needing a machine-readable definition for a namespace that does not resolve to RDF reads the corresponding SKOS scheme or shape graph from this repository directly.
 
 The identifiers redirect to this repository's default branch, so they serve the current published artifact rather than a pinned version. Cite a release when you need a fixed one.
 

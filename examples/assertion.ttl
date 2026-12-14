@@ -20,7 +20,7 @@
 # kee:lifecycleState is written in the profile-specific alife: scheme
 # (https://w3id.org/kee/lifecycle/assertion#), not the generic
 # https://w3id.org/kee/lifecycle# namespace, which is compatibility-only where
-# a profile scheme owns the state (v0.11.0 Section 9.2).
+# a profile scheme owns the state (v0.14.0 Section 9.2).
 # Run `kee normalize --rewrite-safe examples/<file>` to see the safe carrier
 # rewrites and the remaining unsafe legacy surfaces.
 # Version: 0.1.0
@@ -82,5 +82,5 @@ ex:context-specification-dogfooding
 
 ex:source-kee-specification-v0-11-0
     a prov:Entity ;
-    rdfs:label "KEE Specification v0.11.0"@en ;
-    dcterms:identifier "docs/specs/KEE-Specification-v0.11.0.md" .
+    rdfs:label "KEE Specification v0.14.0"@en ;
+    dcterms:identifier "docs/specs/KEE-Specification-v0.14.0.md" .

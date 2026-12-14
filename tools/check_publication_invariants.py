@@ -64,12 +64,37 @@ FORBIDDEN = [
 # through on any line that also said "ADR-style".
 ALLOWED_SUBSTRINGS = ("ADR-style",)
 
+# The one file whose citations point to another repository. Annex B carries the
+# Eidos specification verbatim, so the decision records, Eidos versions and
+# paths it cites are the Eidos repository's own, which its header says. Only
+# the three labels below, and the path-resolution check, are waived, and only
+# for this file; every other pattern still applies to it. The working
+# repository's manifest test pins this table to exactly this one entry.
+ANNEX_B = "docs/specs/KEE-Specification-v0.14.0-eidos-annex.md"
+EXEMPT_LABELS = {
+    ANNEX_B: frozenset({
+        "decision-record identifier",
+        "pre-v0.9.0 version identifier",
+        "internal evidence path",
+    }),
+}
+EXEMPT_SELF_CONTAINMENT = frozenset({ANNEX_B})
 
-def forbidden_match(line):
-    """The first forbidden reference on a line, as (matched text, label), or None."""
+
+def exempt_labels(rel):
+    """The forbidden-pattern labels waived for a repository-relative path."""
+    return EXEMPT_LABELS.get(rel.replace(os.sep, "/"), frozenset())
+
+
+def forbidden_match(line, exempt=frozenset()):
+    """The first forbidden reference on a line, as (matched text, label), or None.
+
+    `exempt` names labels waived for the file the line comes from."""
     for allowed in ALLOWED_SUBSTRINGS:
         line = line.replace(allowed, " " * len(allowed))
     for pattern, label in FORBIDDEN:
+        if label in exempt:
+            continue
         match = pattern.search(line)
         if match:
             return match.group(0), label
@@ -95,6 +120,8 @@ def read(path):
 
 def check_self_containment(path, text, failures):
     rel = os.path.relpath(path, REPO_ROOT)
+    if rel.replace(os.sep, "/") in EXEMPT_SELF_CONTAINMENT:
+        return
     for cited in sorted(set(PATH_PATTERN.findall(text))):
         target = cited.rstrip(".,;:)]\"'")
         absolute = os.path.join(REPO_ROOT, target)
@@ -108,8 +135,9 @@ def check_self_containment(path, text, failures):
 
 def check_publication_scope(path, text, failures):
     rel = os.path.relpath(path, REPO_ROOT)
+    exempt = exempt_labels(rel)
     for number, line in enumerate(text.splitlines(), start=1):
-        found = forbidden_match(line)
+        found = forbidden_match(line, exempt)
         if found:
             matched, label = found
             failures.append(

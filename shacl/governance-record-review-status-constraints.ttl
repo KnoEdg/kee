@@ -37,13 +37,13 @@
 # skos:inScheme check evaluates only when the scheme's triples are present in
 # the data graph, and they normally are not.
 #
-# Enforcement is staged (Section 17.3). In v0.11.0, the last dual-read
-# version, every constraint here reports at sh:Warning: data keeps conforming
-# under the severity policy, and every value outside the scheme is reported.
+# Enforcement was staged (Section 17.3). In v0.11.0, the last dual-read
+# version, every constraint here reported at sh:Warning: data kept conforming
+# under the severity policy, and every value outside the scheme was reported.
 # From v0.12.0, the first rejecting version, the constraints report at
-# sh:Violation. The severity is stated on each membership constraint, and on
-# the two node shapes whose constraint is nested in an sh:or; the escalation
-# changes every one. A value outside the scheme, a generic
+# sh:Violation, and a value outside the scheme does not conform. The severity
+# is stated on each membership constraint, and on the two node shapes whose
+# constraint is nested in an sh:or; the escalation changed every one. A value outside the scheme, a generic
 # https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included,
 # is read as a review status not stated in the adopted scheme, never as
 # Accepted: Supported is epistemic-standing vocabulary and never had a defined
@@ -64,7 +64,7 @@ kee:GovernanceTransitionRecordReviewStatusShape
         sh:path kee:lifecycleState;
         sh:name "review status"@en;
         sh:description "The review status of a governance transition record is a concept of the governance-record review-status scheme: the record's own standing as a record, not the recorded transition and not whether the transition was correct or authorized."@en;
-        sh:severity sh:Warning;
+        sh:severity sh:Violation;
         sh:in ( grlife:Proposed grlife:Accepted grlife:Rejected grlife:Withdrawn grlife:Superseded );
         sh:message "The review status of a governance transition record (kee:lifecycleState) is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded. A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     ].
@@ -77,7 +77,7 @@ kee:ContradictionRecordReviewStatusShape
         sh:path kee:lifecycleState;
         sh:name "contradiction-record review status"@en;
         sh:description "The review status of a contradiction record is a concept of the governance-record review-status scheme: whether the record of the conflict was accepted as a record, not whether the conflict is resolved or which side prevails (Section 13.1)."@en;
-        sh:severity sh:Warning;
+        sh:severity sh:Violation;
         sh:in ( grlife:Proposed grlife:Accepted grlife:Rejected grlife:Withdrawn grlife:Superseded );
         sh:message "The review status of a contradiction record (kee:lifecycleState) is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded; resolution or disposition of the contradiction is carried separately (Section 13.1). A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     ].
@@ -90,7 +90,7 @@ kee:ContestedAuthorityClaimReviewStatusShape
         sh:path kee:lifecycleState;
         sh:name "review status"@en;
         sh:description "The review status of a contested authority claim is a concept of the governance-record review-status scheme: whether the claim record was accepted as a record, not which claimant holds authority and not a grant's validity, expiry, revocation or suspension (Section 12.2)."@en;
-        sh:severity sh:Warning;
+        sh:severity sh:Violation;
         sh:in ( grlife:Proposed grlife:Accepted grlife:Rejected grlife:Withdrawn grlife:Superseded );
         sh:message "The review status of a contested authority claim (kee:lifecycleState) is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded; a grant's expiry, revocation or suspension is carried by kee:validUntil and prov:invalidatedAtTime (Section 12.2). A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     ].
@@ -103,7 +103,7 @@ kee:LifecycleCrosswalkMappingReviewStatusShape
         sh:path kee:lifecycleState;
         sh:name "review status"@en;
         sh:description "The review status of a crosswalk mapping record is a concept of the governance-record review-status scheme: whether the mapping record was accepted as a record, not the mapping's strength, which is the SKOS mapping relation (Section 9.4)."@en;
-        sh:severity sh:Warning;
+        sh:severity sh:Violation;
         sh:in ( grlife:Proposed grlife:Accepted grlife:Rejected grlife:Withdrawn grlife:Superseded );
         sh:message "The review status of a lifecycle crosswalk mapping (kee:lifecycleState) is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded; accepting a mapping record does not change its SKOS mapping relation (Section 9.4). A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     ].
@@ -113,7 +113,7 @@ kee:PromotionRecordReviewStatusShape
     sh:targetClass kee:PromotionRecord;
     rdfs:label "Promotion Record review-status constraint"@en;
     rdfs:comment "Applies to a kee:PromotionRecord not also typed kee:GovernanceTransitionRecord (Section 15.6): a promotion record is a governance transition record, and its review status is governed through the Governance Transition Profile's adoption of the scheme. The Promotion Profile adopts nothing on its own account. A record typed with both classes is checked once, by the Governance Transition shape: this shape is satisfied by the parent type."@en;
-    sh:severity sh:Warning;
+    sh:severity sh:Violation;
     sh:message "The review status of a promotion record (kee:lifecycleState) is governed through the Governance Transition adoption and is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded, whether or not the record is also typed kee:GovernanceTransitionRecord (Section 15.6). A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     sh:or (
         [ sh:property [ sh:path rdf:type; sh:hasValue kee:GovernanceTransitionRecord ] ]
@@ -130,7 +130,7 @@ kee:AuthorityRecordReviewStatusShape
     sh:targetClass kee:AuthorityRecord;
     rdfs:label "Authority Record review-status constraint"@en;
     rdfs:comment "Applies to a kee:AuthorityRecord not also typed kee:GovernanceTransitionRecord (Section 15.6): an authority record is a governance transition record, and its review status is governed through the Governance Transition Profile's adoption of the scheme. The Authority and Delegation Profile adopts the scheme on its own account only for kee:ContestedAuthorityClaim. A record typed with both classes is checked once, by the Governance Transition shape: this shape is satisfied by the parent type."@en;
-    sh:severity sh:Warning;
+    sh:severity sh:Violation;
     sh:message "The review status of an authority record (kee:lifecycleState) is governed through the Governance Transition adoption and is one of https://w3id.org/kee/lifecycle/governance-record# Proposed, Accepted, Rejected, Withdrawn or Superseded, whether or not the record is also typed kee:GovernanceTransitionRecord (Section 15.6); a grant's expiry, revocation or suspension is carried by kee:validUntil and prov:invalidatedAtTime (Section 12.2). A value outside that scheme, a generic https://w3id.org/kee/lifecycle# value such as lifecycle#Supported included, is read as a review status not stated in the adopted scheme, never as Accepted. Reported at sh:Warning in v0.11.0, the last dual-read version; reported at sh:Violation from v0.12.0, the first rejecting version (Section 17.3)."@en;
     sh:or (
         [ sh:property [ sh:path rdf:type; sh:hasValue kee:GovernanceTransitionRecord ] ]

@@ -2,6 +2,7 @@
 @prefix profile: <https://w3id.org/kee/profile#>.
 @prefix artifact: <https://w3id.org/kee/artifact#>.
 @prefix lifecycle: <https://w3id.org/kee/lifecycle#>.
+@prefix sclife: <https://w3id.org/kee/lifecycle/scientific-claim#>.
 @prefix confidence: <https://w3id.org/kee/confidence#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
@@ -61,6 +62,45 @@ kee:ScientificClaimProfileShape
         sh:maxCount 1;
         sh:nodeKind sh:IRI;
         sh:message "A scientific claim must have exactly one kee:lifecycleState IRI for its profile-owned lifecycle dimension."@en;
+    ];
+
+    # Lifecycle membership guards. The slot above requires an IRI and checks
+    # no membership, so an invented IRI in the profile's own namespace would
+    # pass silently. The two constraints below report, each at its own
+    # sh:severity sh:Warning (SHACL inherits none), the two cases a reader of
+    # a conformance report needs to tell apart: an IRI inside the canonical
+    # namespace that is not a concept of the scheme, which nothing else mints
+    # and so is an error by construction; and an IRI in any other namespace,
+    # a profile-governed extension of the lifecycle dimension (Section 9.2).
+    # The generic https://w3id.org/kee/lifecycle# namespace is tolerated by
+    # both: it is a registered compatibility-only surface (Section 9.2; the
+    # migration registry), and its three mixed-axis values are rejected by the
+    # composed lifecycle-status-constraints.ttl (Section 9.3), so one value is
+    # reported once, for one cause. The profile is Accepted / Normative:
+    # neither constraint rejects anything, and no rejecting version is
+    # scheduled; a release control pins both at sh:Warning.
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is a concept of the Scientific Claim lifecycle scheme"@en;
+        sh:description "An IRI in the canonical namespace https://w3id.org/kee/lifecycle/scientific-claim# is one of the eight concepts of schemas/skos/scientific-claim-lifecycle.ttl. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:not [ sh:pattern "^https://w3id\\.org/kee/lifecycle/scientific-claim#" ] ]
+            [ sh:in ( sclife:Hypothesis sclife:Submitted sclife:Preprint sclife:Published sclife:Corrected sclife:Retracted sclife:Superseded sclife:Archived ) ]
+        );
+        sh:message "kee:lifecycleState is an IRI in the Scientific Claim lifecycle namespace https://w3id.org/kee/lifecycle/scientific-claim# that is not a concept of the Scientific Claim lifecycle scheme (Hypothesis, Submitted, Preprint, Published, Corrected, Retracted, Superseded, Archived; Section 9.3). Nothing else mints in that namespace, so the value is an error by construction. Reported at sh:Warning at this baseline; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
+    ];
+
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is in a KEE lifecycle namespace"@en;
+        sh:description "A value outside both the canonical namespace https://w3id.org/kee/lifecycle/scientific-claim# and the compatibility-only generic namespace https://w3id.org/kee/lifecycle# is a profile-governed extension of the lifecycle dimension (Section 9.2), reported so that a conformance claim can say so. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle/scientific-claim#" ]
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle#" ]
+        );
+        sh:message "kee:lifecycleState is an IRI outside the Scientific Claim lifecycle namespace https://w3id.org/kee/lifecycle/scientific-claim# and outside the compatibility-only generic namespace https://w3id.org/kee/lifecycle#: a profile-governed extension of the lifecycle dimension, whose meaning the governing profile or declared lifecycle vocabulary must state (Section 9.2). Reported at sh:Warning at this baseline so that a conformance claim can say so; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
     ];
 
     sh:property [

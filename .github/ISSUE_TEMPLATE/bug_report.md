@@ -8,7 +8,7 @@ assignees: ""
 
 ## What is wrong
 
-<!-- One paragraph. Name the file (for example `shacl/assertion-profile.ttl`, `docs/specs/KEE-Specification-v0.11.0.md` Section 9.2, `examples/assertion.ttl`). -->
+<!-- One paragraph. Name the file (for example `shacl/assertion-profile.ttl`, `docs/specs/KEE-Specification-v0.14.0.md` Section 9.2, `examples/assertion.ttl`). -->
 
 ## How to reproduce
 
@@ -34,7 +34,7 @@ pyshacl 0.40.1 -->
 
 ## Baseline
 
-- Specification version: v0.11.0 <!-- or the retained baseline you were using -->
+- Specification version: v0.14.0 <!-- or the retained baseline you were using -->
 - Your data, if the bug depends on it (a minimal Turtle snippet is enough):
 
 ```turtle

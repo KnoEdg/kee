@@ -29,7 +29,7 @@ Standing is published, not acted on: this annex removes or demotes no term. A ch
 of standing is a governed decision recorded in a release, never an edit to this file.
 The Disposition column is the registry's disposition where it is other than carried;
 the Sections cited column lists the specification sections the registry's owner and
-status entries cite, read against `docs/specs/KEE-Specification-v0.11.0.md`. The Definition column
+status entries cite, read against `docs/specs/KEE-Specification-v0.14.0.md`. The Definition column
 is the registry's definition or, where it records none, the term's audited observable
 obligation, which is what `vocab/kee.ttl` declares as its `skos:definition`.
 
@@ -39,10 +39,10 @@ obligation, which is what `vocab/kee.ttl` declares as its `skos:definition`.
 |---|---|---|---|---|---|
 | Classes | 18 | 1 | 17 | 0 | 0 |
 | Properties | 62 | 2 | 51 | 8 | 1 |
-| Concept schemes | 14 | 12 | 0 | 1 | 1 |
-| Controlled values | 106 | 79 | 0 | 18 | 9 |
+| Concept schemes | 15 | 13 | 0 | 1 | 1 |
+| Controlled values | 115 | 88 | 0 | 18 | 9 |
 | Profile identifiers | 14 | 14 | 0 | 0 | 0 |
-| All | 214 | 108 | 68 | 27 | 11 |
+| All | 224 | 118 | 68 | 27 | 11 |
 
 ## Namespaces
 
@@ -59,7 +59,7 @@ obligation, which is what `vocab/kee.ttl` declares as its `skos:definition`.
 | `sclife:` | `https://w3id.org/kee/lifecycle/scientific-claim#` | 9 |
 | `selife:` | `https://w3id.org/kee/lifecycle/software-engineering#` | 11 |
 | `unit:` | `https://w3id.org/kee/vocab/assertion-unit-kind#` | 8 |
-| `ccause:` | `https://w3id.org/kee/vocab/contradiction-cause#` | 9 |
+| `ccause:` | `https://w3id.org/kee/vocab/contradiction-cause#` | 11 |
 | `legacy:` | `https://knoedg.org/vocab/` | 18 |
 
 A term in any other namespace is written in full. Which identifiers resolve, and to
@@ -172,6 +172,7 @@ that an identifier dereferences.
 | `selife:SoftwareEngineeringLifecycleScheme` | Software Engineering Lifecycle Scheme | admitted | — | Software Engineering Profile | §9.2 | Canonical profile-specific lifecycle scheme for Software Engineering Profile state. This surface changes namespace ownership only; later profile-specific lifecycle review may further separate dimensions. |
 | `unit:AssertionUnitKindScheme` | Assertion Unit Kind Scheme | admitted | — | Assertion Metadata Profile | §10, §8.2 | Open local vocabulary for the representation unit governed by assertion metadata. The slot remains open to additional representation patterns. |
 | `ccause:ContradictionCauseScheme` | Contradiction Cause Scheme | admitted | — | Contradiction Records Profile | §10, §8.2 | Governed open local vocabulary for common contradiction causes. Profiles may use other declared taxonomies; this scheme is not a closed conformance enumeration. |
+| `<https://w3id.org/kee/vocab/decision-section-role#DecisionSectionRoleScheme>` | Decision Section Role Scheme | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | Open local vocabulary of the roles a section of a decision record plays that no document-component vocabulary defines, used with dcterms:type on a section linked by dcterms:hasPart. |
 | `<https://w3id.org/kee/vocab/query-time-dimension#QueryTimeDimensionScheme>` | Query Time Dimension Scheme | admitted | admitted | Historical and Bitemporal Querying Profile (Draft / Non-Normative); core is owner of record | §6.4, §0, §15.6 | Closed local vocabulary for the time dimension a point-in-time query record declares: recorded (transaction, known-as-of) time or valid (application, active-at) time. A query record declares exactly one dimension; a bitemporal question is two query records over the same history source. Extension requires a governed decision. |
 | `<https://w3id.org/kee/vocab/retrieval-eligibility#RetrievalEligibilityScheme>` | Retrieval Eligibility Scheme | admitted | admitted | AI-Grounded Retrieval Profile (Draft / Non-Normative); core is owner of record | §6.4, §0, §15.6 | Closed local vocabulary for the retrieval-eligibility category of one consumer-scoped retrieval decision: whether, and under what qualification, a retrieved artifact may ground a generated answer for the declared consumer/use context. The category is derived from upstream governance metadata and does not restate, redefine or mutate it. Extension requires a governed decision. |
 
@@ -269,6 +270,8 @@ that an identifier dereferences.
 | `unit:StatementNode` | Statement Node | admitted | — | Assertion Metadata Profile | §10, §8.2 | The managed assertion unit is a statement node distinct from a reifier, such as an rdf:Statement resource. |
 | `unit:Triple` | Triple | admitted | — | Assertion Metadata Profile | §10, §8.2 | The managed assertion unit is a single RDF triple or RDF-star triple term. |
 | `ccause:AuthorityConflict` | Authority Conflict | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts conflict because different authorities make incompatible governance claims. |
+| `ccause:CausePending` | Cause Pending | admitted | admitted | Contradiction Records Profile | §10, §8.2 | The cause of the apparent incompatibility is being examined, or its determination is deferred; the classification is expected to change. |
+| `ccause:CauseUndetermined` | Cause Undetermined | admitted | admitted | Contradiction Records Profile | §10, §8.2 | The cause of the apparent incompatibility was examined and could not be determined from the available evidence. |
 | `ccause:ContextMismatch` | Context Mismatch | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts appear incompatible because their interpretive frames differ or are unclear. |
 | `ccause:DirectContradiction` | Direct Contradiction | admitted | — | Contradiction Records Profile | §10, §8.2 | Two artifacts make incompatible claims within the same scope, context, and time frame. |
 | `ccause:EvidenceConflict` | Evidence Conflict | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts rely on evidence that supports conflicting conclusions. |
@@ -276,6 +279,13 @@ that an identifier dereferences.
 | `ccause:ScopeMismatch` | Scope Mismatch | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts appear incompatible because their applicability boundaries differ or are unclear. |
 | `ccause:SemanticConflict` | Semantic Conflict | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts conflict because terms, categories, or meanings are interpreted differently. |
 | `ccause:TemporalContradiction` | Temporal Contradiction | admitted | — | Contradiction Records Profile | §10, §8.2 | Artifacts appear incompatible because they apply to different or unclear time frames. |
+| `<https://w3id.org/kee/vocab/decision-section-role#AlternativesConsidered>` | Alternatives Considered | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that names options weighed and not chosen, with why each was not chosen. |
+| `<https://w3id.org/kee/vocab/decision-section-role#Consequences>` | Consequences | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that states what follows from the choice. |
+| `<https://w3id.org/kee/vocab/decision-section-role#Decision>` | Decision | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that states the choice the record makes. |
+| `<https://w3id.org/kee/vocab/decision-section-role#Rationale>` | Rationale | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that gives the reasons for the choice. |
+| `<https://w3id.org/kee/vocab/decision-section-role#ReviewTriggers>` | Review Triggers | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that states the conditions under which the choice is to be reconsidered. |
+| `<https://w3id.org/kee/vocab/decision-section-role#SupersededBy>` | Superseded By | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that names the records that replace this record, in whole or in part. |
+| `<https://w3id.org/kee/vocab/decision-section-role#Supersedes>` | Supersedes | admitted | admitted | Decision Profile (Draft); core is owner of record | §6.4, §0, §15.6 | A section that names the records this record replaces, in whole or in part. |
 | `<https://w3id.org/kee/vocab/query-time-dimension#RecordedTime>` | Recorded Time | admitted | admitted | Historical and Bitemporal Querying Profile (Draft / Non-Normative); core is owner of record | §6.4, §0, §15.6 | The requested instant or interval is read on the recording axis: the query asks what the history source had recorded, as committed to or recorded in that source, at that time, whether or not it was valid then. This is the transaction time of SQL:2011, carried by the system-time period of a system-versioned table and queried with FOR SYSTEM_TIME AS OF; in the RDF reference representation it is read from prov:generatedAtTime or a prov:qualifiedGeneration time on the recorded resource. |
 | `<https://w3id.org/kee/vocab/query-time-dimension#ValidTime>` | Valid Time | admitted | admitted | Historical and Bitemporal Querying Profile (Draft / Non-Normative); core is owner of record | §6.4, §0, §15.6 | The requested instant or interval is read on the validity axis: the query asks what applied in the modeled world at that time, regardless of when it was recorded. This is the valid time of SQL:2011, carried by an application-time period, which SQL:2011 keeps distinct from transaction time because for any given row the two may arbitrarily differ; in the RDF reference representation it is read from dcterms:valid or from an OWL-Time interval attached to the resource. |
 | `<https://w3id.org/kee/vocab/retrieval-eligibility#EligibleForNormalGrounding>` | Eligible For Normal Grounding | admitted | admitted | AI-Grounded Retrieval Profile (Draft / Non-Normative); core is owner of record | §6.4, §0, §15.6 | The retrieved artifact may ground a generated answer for the declared consumer/use context without qualification: the consulted upstream metadata shows it current, within authority, not superseded and not party to an unresolved contradiction. This does not assert that the artifact is true or preferred. |

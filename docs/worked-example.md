@@ -1,6 +1,6 @@
 # One artifact, end to end
 
-**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.11.0.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.11.0.json`.
+**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.14.0.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.14.0.json`.
 
 The artifact is `ex:runbook-incident-triage-v3`, an incident-triage runbook. It is recorded as an assertion; an authority grant lets a named person act on it; a contradiction with a sibling runbook is recorded and left unresolved; a promotion widens its scope from one team to the whole engineering organization; a point-in-time query asks what was known before the promotion; and a retrieval decision excludes a superseded draft from current-answer grounding without deleting it.
 

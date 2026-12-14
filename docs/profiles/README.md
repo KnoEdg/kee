@@ -6,9 +6,9 @@ Profiles adapt the KEE core specification to a specific artifact type, domain, o
 
 The current published normative baseline is:
 
-- [`docs/specs/KEE-Specification-v0.10.0.md`](../specs/KEE-Specification-v0.10.0.md).
+- [`docs/specs/KEE-Specification-v0.14.0.md`](../specs/KEE-Specification-v0.14.0.md).
 
-v0.10.0 is a backward-compatible SemVer MINOR release. Its one conformance-behaviour change is confined to the Authority and Delegation profile below (Draft / Non-Normative). It changes no profile status and promotes no profile.
+v0.14.0 is a backward-compatible SemVer MINOR release. It changes no profile status. It carries the one status change since v0.10.0: the Governance Transition Profile was promoted to Accepted / Normative in the release prepared as 0.12.0, which was not published on its own.
 
 Section 19 of the specification is the authoritative statement of profile status; this document restates it for convenience.
 
@@ -23,7 +23,7 @@ Section 19 of the specification is the authoritative statement of profile status
 | 5 | Decision Profile | Draft |
 | 6 | Organizational Memory Profile | Draft |
 | 7 | Lifecycle Crosswalk Profile | Draft / Non-Normative |
-| 8 | Governance Transition Profile | Draft / Non-Normative |
+| 8 | Governance Transition Profile | Accepted / Normative |
 | 9 | Promotion Profile | Draft / Non-Normative |
 | 10 | Authority and Delegation Profile | Draft / Non-Normative |
 | 11 | Contradiction Records Profile | Draft / Non-Normative |
