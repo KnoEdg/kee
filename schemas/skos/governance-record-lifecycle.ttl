@@ -59,7 +59,7 @@ grlife:GovernanceRecordReviewStatusScheme
   a skos:ConceptScheme ;
   skos:prefLabel "KEE Governance Record Review Status Scheme"@en ;
   dcterms:identifier "kee-governance-record-lifecycle-v0.11.0" ;
-  dcterms:publisher "KEE (KnoEdg + Eidos)" ;
+  dcterms:publisher "KEE (Knowledge, Epistemics & Entities)" ;
   dcterms:description "Canonical scheme for the review status of a governance record: the record's own standing as a record, as accepted or not by the review that governs records of its kind. It is not the state of anything the record describes. Owner: the Governance Transition Profile; adopted for kee:lifecycleState on kee:GovernanceTransitionRecord, kee:ContradictionRecord, kee:ContestedAuthorityClaim and kee:LifecycleCrosswalkMapping. Status: the owning and adopting profiles are Draft / Non-Normative. Closed: a new concept needs a governed decision, which is a MINOR addition; the five concepts are checked by membership on the four adopting classes. Versioning: additions require a governed decision; the scheme defines no transitions. External mappings: none asserted; shared labels with other KEE lifecycle schemes do not establish equivalence (Section 9.2)."@en ;
   skos:scopeNote "The axis carries only the record's acceptance as a record. It MUST NOT carry a dispute's resolution or disposition, a grant's expiry, revocation or suspension, the recorded or target state of a transition or crosswalk, mapping strength, or epistemic standing, confidence, authority or correctness; each of those has its own carrier. No generic https://w3id.org/kee/lifecycle# value maps to a concept of this scheme."@en ;
   dcterms:conformsTo <https://www.w3.org/TR/skos-reference/> ;

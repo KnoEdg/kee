@@ -2,6 +2,7 @@
 @prefix profile: <https://w3id.org/kee/profile#>.
 @prefix artifact: <https://w3id.org/kee/artifact#>.
 @prefix lifecycle: <https://w3id.org/kee/lifecycle#>.
+@prefix selife: <https://w3id.org/kee/lifecycle/software-engineering#>.
 @prefix governance: <https://w3id.org/kee/governance#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
 @prefix dcterms: <http://purl.org/dc/terms/>.
@@ -59,6 +60,44 @@ kee:SoftwareEngineeringProfileShape
         sh:maxCount 1;
         sh:nodeKind sh:IRI;
         sh:message "A software engineering artifact must have exactly one kee:lifecycleState IRI."@en;
+    ];
+
+    # Lifecycle membership guards. The slot above requires an IRI and checks
+    # no membership, so an invented IRI in the profile's own namespace would
+    # pass silently. The two constraints below report, each at its own
+    # sh:severity sh:Warning (SHACL inherits none), the two cases a reader of
+    # a conformance report needs to tell apart: an IRI inside the canonical
+    # namespace that is not a concept of the scheme, which nothing else mints
+    # and so is an error by construction; and an IRI in any other namespace,
+    # a profile-governed extension of the lifecycle dimension (Section 9.2).
+    # The generic https://w3id.org/kee/lifecycle# namespace is tolerated by
+    # both: it is a registered compatibility-only surface (Section 9.2; the
+    # migration registry) with its own dual-read policy, and this shape takes
+    # no decision on it. The profile is Accepted / Normative: neither
+    # constraint rejects anything, and no rejecting version is scheduled; a
+    # release control pins both at sh:Warning.
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is a concept of the Software Engineering lifecycle scheme"@en;
+        sh:description "An IRI in the canonical namespace https://w3id.org/kee/lifecycle/software-engineering# is one of the ten concepts of schemas/skos/software-engineering-lifecycle.ttl. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:not [ sh:pattern "^https://w3id\\.org/kee/lifecycle/software-engineering#" ] ]
+            [ sh:in ( selife:Draft selife:Proposed selife:Active selife:Implemented selife:Verified selife:UnderReview selife:Deprecated selife:Superseded selife:Retired selife:Archived ) ]
+        );
+        sh:message "kee:lifecycleState is an IRI in the Software Engineering lifecycle namespace https://w3id.org/kee/lifecycle/software-engineering# that is not a concept of the Software Engineering lifecycle scheme (Draft, Proposed, Active, Implemented, Verified, UnderReview, Deprecated, Superseded, Retired, Archived; Section 9.2). Nothing else mints in that namespace, so the value is an error by construction. Reported at sh:Warning at this baseline; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
+    ];
+
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is in a KEE lifecycle namespace"@en;
+        sh:description "A value outside both the canonical namespace https://w3id.org/kee/lifecycle/software-engineering# and the compatibility-only generic namespace https://w3id.org/kee/lifecycle# is a profile-governed extension of the lifecycle dimension (Section 9.2), reported so that a conformance claim can say so. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle/software-engineering#" ]
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle#" ]
+        );
+        sh:message "kee:lifecycleState is an IRI outside the Software Engineering lifecycle namespace https://w3id.org/kee/lifecycle/software-engineering# and outside the compatibility-only generic namespace https://w3id.org/kee/lifecycle#: a profile-governed extension of the lifecycle dimension, whose meaning the governing profile or declared lifecycle vocabulary must state (Section 9.2). Reported at sh:Warning at this baseline so that a conformance claim can say so; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
     ];
 
     sh:property [

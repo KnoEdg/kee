@@ -8,7 +8,7 @@ Each directory proves one thing.
 |---|---|
 | `valid/` | One file per profile, written in the current canonical form. Each conforms to its profile's shape graph (composed as `shacl/README.md` describes): the report carries no `sh:Violation` result. A fixture here is the smallest data that satisfies every required constraint, not a worked example; the worked examples are in `examples/`. |
 | `invalid/` | One file per required constraint. Each fails its profile's shape graph for the reason its name states, and that reason is pinned: the suite asserts that the named `sh:Violation` result (focus node, result path, constraint component) is present in the report, not merely that the file fails. A fixture that failed for some other reason would pass a weaker test and prove nothing about the constraint it is named for. |
-| `warning/` | A file that conforms *only because of the severity policy*. It satisfies every `sh:Violation`-level constraint and omits something the profile recommends at `sh:Warning`, or writes a value a composed constraint reports at `sh:Warning`. Under the policy it conforms; under the SHACL default, where any result makes `sh:conforms` false, it does not. Run it both ways to see the policy do its work. `governance-transition-generic-review-status.ttl` is the staged case: its review status is a generic `lifecycle#` value, reported at `sh:Warning` in v0.11.0 and at `sh:Violation` from v0.12.0 by `governance-record-review-status-constraints.ttl`, composed with the governance transition shape. |
+| `warning/` | A file that conforms *only because of the severity policy*. It satisfies every `sh:Violation`-level constraint and omits something the profile recommends at `sh:Warning`, or writes a value a composed constraint reports at `sh:Warning`. Under the policy it conforms; under the SHACL default, where any result makes `sh:conforms` false, it does not. Run it both ways to see the policy do its work. |
 
 ## Why the invalid fixtures fail
 
@@ -36,6 +36,7 @@ Several fixtures fail for more than one reason at once (a file missing its eligi
 | `contradiction-records-missing-lifecycle.ttl` | `contradiction-records-profile.ttl` | `kee:lifecycleState` (MinCount) |
 | `contradiction-records-missing-provenance.ttl` | `contradiction-records-profile.ttl` | `prov:wasGeneratedBy` (MinCount); `prov:wasAttributedTo` (MinCount); `prov:generatedAtTime` (MinCount) |
 | `contradiction-records-missing-second-artifact.ttl` | `contradiction-records-profile.ttl` | `kee:conflictingArtifact` (MinCount): a contradiction needs two artifacts |
+| `governance-transition-generic-review-status.ttl` | `governance-transition-profile.ttl` with `governance-record-review-status-constraints.ttl` | `kee:lifecycleState` is the generic `lifecycle#Supported`, outside the governance-record review-status scheme (`In`, specification Section 9.2; a tolerated warning at v0.11.0, a `sh:Violation` since v0.12.0) |
 | `governance-transition-missing-governed-artifact.ttl` | `governance-transition-profile.ttl` | `kee:governedArtifact` (MinCount) |
 | `governance-transition-missing-lifecycle.ttl` | `governance-transition-profile.ttl` | `kee:lifecycleState` (MinCount) |
 | `governance-transition-missing-provenance.ttl` | `governance-transition-profile.ttl` | `prov:wasGeneratedBy` (MinCount); `prov:wasAttributedTo` (MinCount); `prov:generatedAtTime` (MinCount) |
@@ -57,13 +58,15 @@ Several fixtures fail for more than one reason at once (a file missing its eligi
 
 ## Why the warning fixtures are tolerated
 
-Each file in `warning/` carries the results named here, all at `sh:Warning`, and no result at `sh:Violation`. One of them exercises a constraint that is staged: the governance-record review-status membership check reports at `sh:Warning` in v0.11.0 and at `sh:Violation` from v0.12.0, when that file becomes an expected-negative fixture under `invalid/`. The two query-classifier membership checks were staged the same way, at `sh:Warning` at the v0.10.0 baseline, and report at `sh:Violation` from v0.11.0; their two fixtures are listed under `invalid/` above.
+Each file in `warning/` carries the results named here, all at `sh:Warning`, and no result at `sh:Violation`. Three constraints were staged and have since been escalated, and their fixtures are listed under `invalid/` above: the two query-classifier membership checks reported at `sh:Warning` at the v0.10.0 baseline and report at `sh:Violation` from v0.11.0, and the governance-record review-status membership check reported at `sh:Warning` in v0.11.0 and reports at `sh:Violation` from v0.12.0. Three further files exercise constraints that are reporting-only with no rejecting version scheduled: the lifecycle membership guards in the three Accepted / Normative profile shapes, which report an IRI inside the profile's lifecycle namespace that the scheme does not define (the fixtures' case) and, by a separate constraint with its own message, an IRI outside both that namespace and the generic `lifecycle#` namespace; a change to their severity needs a superseding decision record.
 
 | Fixture | Shape graph | Named `sh:Warning` result |
 |---|---|---|
 | `assertion-metadata-challenged-lifecycle.ttl` | `assertion-metadata-profile.ttl` with `lifecycle-status-constraints.ttl` | `kee:lifecycleState` written on the dispute axis (Section 9.3), and the legacy `kee:profileConformance` carrier |
+| `assertion-metadata-invented-lifecycle.ttl` | `assertion-metadata-profile.ttl` with `lifecycle-status-constraints.ttl` | `kee:lifecycleState` is `lifecycle/assertion#Invented`, an IRI in the Assertion lifecycle namespace that the scheme does not define (`sh:or` membership guard in the profile shape); the composed lifecycle-axis guard reports nothing |
 | `assertion-without-source.ttl` | `assertion-profile.ttl` | `dcterms:source` (MinCount), the recommendation the profile states at `sh:Warning` |
-| `governance-transition-generic-review-status.ttl` | `governance-transition-profile.ttl` with `governance-record-review-status-constraints.ttl` | `kee:lifecycleState` is the generic `lifecycle#Supported`, outside the governance-record review-status scheme (specification Section 9.2); `sh:Violation` from v0.12.0 |
+| `scientific-claim-invented-lifecycle.ttl` | `scientific-claim-profile.ttl` with `lifecycle-status-constraints.ttl` | `kee:lifecycleState` is `lifecycle/scientific-claim#Invented`, an IRI in the Scientific Claim lifecycle namespace that the scheme does not define (`sh:or` membership guard in the profile shape) |
+| `software-engineering-invented-lifecycle.ttl` | `software-engineering-profile.ttl` | `kee:lifecycleState` is `lifecycle/software-engineering#Invented`, an IRI in the Software Engineering lifecycle namespace that the scheme does not define (`sh:or` membership guard in the profile shape) |
 
 ## Reproducing a result
 

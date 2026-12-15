@@ -40,7 +40,7 @@ KEE
 │   └── Replication                    — separate from lifecycle/publication state
 │
 ├── Responsibility boundaries
-│   ├── Eidos
+│   ├── Entity
 │   │   └── entity, agency, sovereignty, intent, identity,
 │   │       responsibility, policy, decision, continuity
 │   └── KnoEdg

@@ -1,6 +1,6 @@
 # One artifact, end to end
 
-**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.11.0.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.11.0.json`.
+**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.14.1.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.14.1.json`.
 
 The artifact is `ex:runbook-incident-triage-v3`, an incident-triage runbook. It is recorded as an assertion; an authority grant lets a named person act on it; a contradiction with a sibling runbook is recorded and left unresolved; a promotion widens its scope from one team to the whole engineering organization; a point-in-time query asks what was known before the promotion; and a retrieval decision excludes a superseded draft from current-answer grounding without deleting it.
 
@@ -37,7 +37,7 @@ ex:assertion-001
     prov:wasGeneratedBy ex:activity-capture-assertion-001 ;
     prov:generatedAtTime "2026-06-25T20:20:00Z"^^xsd:dateTime ;
 
-    dcterms:source ex:source-kee-specification-v0-11-0 .
+    dcterms:source ex:source-kee-specification .
 ```
 
 **What is kept separate.** The record carries its lifecycle state (`kee:lifecycleState alife:Normal`, a value from the assertion lifecycle scheme), its provenance (`prov:wasAttributedTo`, `prov:wasGeneratedBy`), the authority it claims to sit under (`kee:authority`), its applicability scope (`kee:scope`), its interpretive context (`kee:context`) and a confidence value, each on its own property. Lifecycle state is not epistemic standing (**NC-07**): the assertion lifecycle scheme is limited to disposition states, and Section 9.3 forbids writing a ranking, dispute or assessment standing such as `Challenged` as a lifecycle value. Provenance names who recorded the assertion and is not authority (**NC-02**, Section 12.1); scope and context stay on separate properties (**NC-15**).

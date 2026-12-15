@@ -62,14 +62,40 @@ FORBIDDEN = [
 # patterns run, so anything else on the same line is still checked. Exempting
 # the whole line once let a decision record, a version, and an evidence path
 # through on any line that also said "ADR-style".
-ALLOWED_SUBSTRINGS = ("ADR-style",)
+# Two exact version labels that are not KEE versions: the version of the text
+# Annex B was folded from, and the XwkOnt release it cites. Each is masked as a
+# whole token, so a KEE pre-v0.9.0 version elsewhere on the line still fails.
+ALLOWED_SUBSTRINGS = (
+    "ADR-style",
+    "Eidos Framework Specification v0.4.0-alpha",
+    "ontology-core-v0.3.0",
+)
+
+# Annex B carries the Entity Framework Specification (called Eidos before
+# v0.14.1). Up to v0.14.0 it cited that text's own decision records, versions
+# and paths, and this table waived three labels for it. From v0.14.1 it is
+# edited for publication and cites none of them, so no file is waived; the two
+# non-KEE version labels it needs are masked above as exact tokens. The table
+# is kept, empty, so that a future waiver is one visible entry.
+ANNEX_B = "docs/specs/KEE-Specification-v0.14.1-entity-annex.md"
+EXEMPT_LABELS = {}
+EXEMPT_SELF_CONTAINMENT = frozenset()
 
 
-def forbidden_match(line):
-    """The first forbidden reference on a line, as (matched text, label), or None."""
+def exempt_labels(rel):
+    """The forbidden-pattern labels waived for a repository-relative path."""
+    return EXEMPT_LABELS.get(rel.replace(os.sep, "/"), frozenset())
+
+
+def forbidden_match(line, exempt=frozenset()):
+    """The first forbidden reference on a line, as (matched text, label), or None.
+
+    `exempt` names labels waived for the file the line comes from."""
     for allowed in ALLOWED_SUBSTRINGS:
         line = line.replace(allowed, " " * len(allowed))
     for pattern, label in FORBIDDEN:
+        if label in exempt:
+            continue
         match = pattern.search(line)
         if match:
             return match.group(0), label
@@ -95,6 +121,8 @@ def read(path):
 
 def check_self_containment(path, text, failures):
     rel = os.path.relpath(path, REPO_ROOT)
+    if rel.replace(os.sep, "/") in EXEMPT_SELF_CONTAINMENT:
+        return
     for cited in sorted(set(PATH_PATTERN.findall(text))):
         target = cited.rstrip(".,;:)]\"'")
         absolute = os.path.join(REPO_ROOT, target)
@@ -108,8 +136,9 @@ def check_self_containment(path, text, failures):
 
 def check_publication_scope(path, text, failures):
     rel = os.path.relpath(path, REPO_ROOT)
+    exempt = exempt_labels(rel)
     for number, line in enumerate(text.splitlines(), start=1):
-        found = forbidden_match(line)
+        found = forbidden_match(line, exempt)
         if found:
             matched, label = found
             failures.append(

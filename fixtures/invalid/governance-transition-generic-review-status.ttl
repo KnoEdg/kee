@@ -8,9 +8,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-# Tolerated-warning fixture for shacl/governance-transition-profile.ttl composed
+# Expected-negative fixture for shacl/governance-transition-profile.ttl composed
 # with shacl/governance-record-review-status-constraints.ttl.
-# Expected result: conforms, and only because of the severity policy.
+# Expected result: does not conform (a sh:Violation on the review status).
 #
 # Compatibility note (specification Section 17): this fixture exercises a
 # registered legacy-readable surface on purpose. The transition record writes
@@ -18,11 +18,10 @@
 # status (kee:lifecycleState), which is what every governance record in this
 # repository wrote before the governance-record review-status scheme existed.
 # Supported has no defined meaning on that axis, and no concept of the scheme
-# is its match, so the composed membership constraint reports it: at sh:Warning
-# in v0.11.0, the last dual-read version, which is why this file conforms under
-# the severity policy and not under the SHACL default; at sh:Violation from
-# v0.12.0, the first rejecting version, when this file stops conforming and the
-# conformance manifest must say so. Everything else the record carries is
+# is its match, so the composed membership constraint rejects it: it reported
+# at sh:Warning in v0.11.0, the last dual-read version, when this file
+# conformed under the severity policy, and reports at sh:Violation from
+# v0.12.0, the first rejecting version. Everything else the record carries is
 # canonical new-write form, so the review status is the only result.
 
 ex:governance-transition-generic-review-status-001

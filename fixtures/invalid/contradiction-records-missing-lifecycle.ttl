@@ -1,4 +1,5 @@
 @prefix ex: <https://example.org/kee/test/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix kee: <https://w3id.org/kee#> .
 @prefix profile: <https://w3id.org/kee/profile#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -19,7 +20,7 @@ ex:contradiction-invalid-missing-lifecycle-001
     rdfs:label "Invalid contradiction record fixture missing lifecycle"@en ;
 
     kee:conflictingArtifact ex:artifact-a-test, ex:artifact-b-test ;
-    kee:profileConformance profile:ContradictionRecordsProfile ;
+    dcterms:conformsTo profile:ContradictionRecordsProfile ;
 
     prov:wasGeneratedBy ex:detection-activity-test ;
     prov:wasAttributedTo ex:agent-test ;
