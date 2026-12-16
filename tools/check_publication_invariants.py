@@ -77,7 +77,7 @@ ALLOWED_SUBSTRINGS = (
 # edited for publication and cites none of them, so no file is waived; the two
 # non-KEE version labels it needs are masked above as exact tokens. The table
 # is kept, empty, so that a future waiver is one visible entry.
-ANNEX_B = "docs/specs/KEE-Specification-v0.14.1-entity-annex.md"
+ANNEX_B = "docs/specs/KEE-Specification-v0.14.2-entity-annex.md"
 EXEMPT_LABELS = {}
 EXEMPT_SELF_CONTAINMENT = frozenset()
 

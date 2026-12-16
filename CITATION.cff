@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use or cite KEE, please cite the published baseline as below."
 title: "KEE (Knowledge, Epistemics & Entities)"
 type: software
-version: 0.14.1
-date-released: "2026-12-15"
+version: 0.14.2
+date-released: "2026-12-16"
 authors:
   - family-names: Yap
     given-names: René

@@ -68,7 +68,8 @@ The reference validator's conformance runner composes these automatically when i
 pyshacl takes one shapes file, so compose by concatenation (Turtle permits a prefix to be declared more than once) or by parsing both files into one graph:
 
 ```bash
-cat shacl/promotion-profile.ttl shacl/governance-transition-profile.ttl > promotion-composed.ttl
+cat shacl/promotion-profile.ttl shacl/governance-transition-profile.ttl \
+    shacl/governance-record-review-status-constraints.ttl > promotion-composed.ttl
 pyshacl -s promotion-composed.ttl examples/promotion.ttl -w --allow-infos
 ```
 

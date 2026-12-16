@@ -28,7 +28,7 @@ Expected: `Conforms: True`. The `-w --allow-infos` flags matter: KEE counts only
 
 **See it on real data**
 
-The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no v0.14.1 conformance claim for them.
+The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no conformance claim for them against this baseline.
 
 **Ask or contribute**
 
@@ -171,7 +171,7 @@ KEE does not define what an entity is. It uses W3C PROV's definitions as PROV-O 
 
 Epistemics concerns how we know something about them.
 
-In the specification, Entity is also the name of a responsibility boundary: the part of KEE that governs how PROV and other established standards are composed for entity and agency concerns. It is not a class and not an ontology. To compare concepts across foundational ontologies, KEE refers to XwkOnt, the crosswalk ontology (https://github.com/xwkont/xwkont).
+In the specification, the word also names a responsibility boundary, written the **Entity boundary** so that it is not read as a class: the part of KEE that governs how PROV and other established standards are composed for entity and agency concerns. The Entity boundary is not a class and not an ontology. Its name follows PROV on purpose: it reuses PROV's entity and agent, and PROV's way of recording who was responsible, unchanged, and what it adds is the rules on what must not be confused for them, such as a role, delegated authority, a credential and legal responsibility. To compare concepts across foundational ontologies, KEE refers to XwkOnt, the crosswalk ontology (https://github.com/xwkont/xwkont).
 
 KEE tries to keep these concerns connected without collapsing them into one another.
 
@@ -200,6 +200,14 @@ That proposition remains open to testing.
 If existing frameworks can provide the same governed behavior without KEE, they should be preferred where appropriate.
 
 KEE should exist only where it provides useful discipline that is not already adequately supplied elsewhere.
+
+Three standards come closest. This is how KEE stands toward each:
+
+| Standard | What it already does, and KEE reuses | What KEE adds | Not yet shown |
+| --- | --- | --- | --- |
+| [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) | Describes datasets, their versions and their issue dates. KEE's crosswalks map an artifact whose provenance is tracked, its versions and its issue date to `dcat:Dataset` and DCAT's versioning and dates. | Rules that keep related things apart, such as publication time and creation time, and lifecycle and review states for a knowledge artifact. | Whether DCAT with PROV already gives the same governed behaviour without KEE. |
+| [RO-Crate 1.2](https://www.researchobject.org/ro-crate/specification/1.2/introduction.html) | Packages research data with metadata about its files, context and provenance. KEE cites it as prior art for package provenance. | Keeps the provenance of a claim apart from the provenance of the package that carries it. | KEE's own packaging, the KEEpack, is Experimental / Non-Normative until an independent producer and consumer show it works. |
+| [SHACL](https://www.w3.org/TR/shacl/) | Checks RDF data against shapes, which can be combined. Every KEE profile shape is a SHACL shape. | The distinctions that must hold across profiles (the seventeen non-collapse rules), each profile's status, and fixtures with the results a validator must give. | Two non-collapse rules, NC-03 and NC-06, cannot yet be shown in the data at this baseline. |
 
 ## What KEE does not decide
 
@@ -339,27 +347,27 @@ Full documentation index: [`docs/`](docs/). Conceptual overview and tree diagram
 
 ## Current release
 
-**KEE v0.14.1**
+**KEE v0.14.2**
 
-Status: **Normative Baseline**, released 2026-12-15. v0.12.0 and v0.14.0 were cut and not released; their content is carried by v0.14.1.
+Status: **Normative Baseline**, released 2026-12-16. v0.12.0, v0.14.0 and v0.14.1 were cut and not released; their content is carried by v0.14.2.
 
 What this release changed, and its SemVer classification, are recorded in the release history linked below.
 
 Current normative specification:
 
-[`docs/specs/KEE-Specification-v0.14.1.md`](docs/specs/KEE-Specification-v0.14.1.md)
+[`docs/specs/KEE-Specification-v0.14.2.md`](docs/specs/KEE-Specification-v0.14.2.md)
 
 Informative annex (the project's release-process text, moved out of the specification):
 
-[`docs/specs/KEE-Specification-v0.14.1-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.1-release-governance-annex.md)
+[`docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md)
 
 Informative annex (the Entity Framework Specification, Annex B):
 
-[`docs/specs/KEE-Specification-v0.14.1-entity-annex.md`](docs/specs/KEE-Specification-v0.14.1-entity-annex.md)
+[`docs/specs/KEE-Specification-v0.14.2-entity-annex.md`](docs/specs/KEE-Specification-v0.14.2-entity-annex.md)
 
 Public normative API:
 
-[`normative-api/v0.14.1.json`](normative-api/v0.14.1.json)
+[`normative-api/v0.14.2.json`](normative-api/v0.14.2.json)
 
 Release history:
 

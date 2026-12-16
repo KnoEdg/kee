@@ -6,9 +6,9 @@ Profiles adapt the KEE core specification to a specific artifact type, domain, o
 
 The current published normative baseline is:
 
-- [`docs/specs/KEE-Specification-v0.14.1.md`](../specs/KEE-Specification-v0.14.1.md).
+- [`docs/specs/KEE-Specification-v0.14.2.md`](../specs/KEE-Specification-v0.14.2.md).
 
-Relative to v0.11.0, the last public release, v0.14.1 is a MINOR change. It changes one profile status: the Governance Transition Profile is Accepted / Normative, a promotion first cut at v0.12.0, which was not released.
+Relative to v0.11.0, the last public release, v0.14.2 is a MINOR change. It changes one profile status: the Governance Transition Profile is Accepted / Normative, a promotion first cut at v0.12.0, which was not released.
 
 Section 19 of the specification is the authoritative statement of profile status; this document restates it for convenience.
 

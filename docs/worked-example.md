@@ -1,6 +1,6 @@
 # One artifact, end to end
 
-**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.14.1.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.14.1.json`.
+**Informative / Non-Normative.** This page follows one governed artifact through six of the published examples and names, at each step, the distinction the specification keeps separate (a Section 7.1 non-collapse rule), the shape that checks what can be checked structurally, and the command that reproduces the result. Nothing here adds an obligation; the specification at `docs/specs/KEE-Specification-v0.14.2.md` governs, and the rule identifiers it assigns are listed in `normative-api/v0.14.2.json`.
 
 The artifact is `ex:runbook-incident-triage-v3`, an incident-triage runbook. It is recorded as an assertion; an authority grant lets a named person act on it; a contradiction with a sibling runbook is recorded and left unresolved; a promotion widens its scope from one team to the whole engineering organization; a point-in-time query asks what was known before the promotion; and a retrieval decision excludes a superseded draft from current-answer grounding without deleting it.
 
@@ -8,7 +8,7 @@ The examples were written one per profile, so they do not all name the same IRIs
 
 ## Before you start
 
-Every command below is run from the repository root. The reference validator's `kee check` prints one summary line per file and the full report only for a file that fails; `pyshacl` is the SHACL engine anyone can install. The two agree once `pyshacl` is told to tolerate `sh:Warning` and `sh:Info` results (`-w --allow-infos`), which is the severity rule `shacl/README.md` states; without those flags a file that conforms to KEE reports `Conforms: False` on a tolerated warning. A shape that composes with another (the promotion and authority shapes compose with the governance-transition shape) needs both files loaded; `kee check` takes `--shapes` more than once, and `pyshacl` takes one shapes file, so concatenate.
+Every command below is run from the repository root. The reference validator's `kee check` prints one summary line per file and the full report only for a file that fails; `pyshacl` is the SHACL engine anyone can install. The two agree once `pyshacl` is told to tolerate `sh:Warning` and `sh:Info` results (`-w --allow-infos`), which is the severity rule `shacl/README.md` states; without those flags a file that conforms to KEE reports `Conforms: False` on a tolerated warning. A shape that composes with others needs each of them loaded: the promotion and authority shapes compose with the governance-transition shape, and the profiles whose records carry a review status of their own compose with the review-status constraints in `shacl/governance-record-review-status-constraints.ttl` (`shacl/README.md` lists each pairing); `kee check` takes `--shapes` more than once, and `pyshacl` takes one shapes file, so concatenate.
 
 Several steps edit an example on the way into the validator to show a distinction doing work. The edit is a `sed` expression over the published file and `-` reads the result from standard input, so no file is changed. With `pyshacl`, write the edited text to a file and validate that.
 
@@ -139,8 +139,8 @@ ex:authority-grant-priya-activity
 
 ```text
 $ kee check examples/authority-delegation.ttl \
-    --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl
-PASS examples/authority-delegation.ttl (sh:Violation 0, sh:Warning 0, sh:Info 0, other 0; focus nodes 7)
+    --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+PASS examples/authority-delegation.ttl (sh:Violation 0, sh:Warning 0, sh:Info 0, other 0; focus nodes 8)
 [exit 0]
 ```
 
@@ -148,8 +148,8 @@ Delete line 40, the authority basis, and the record is still fully attributed an
 
 ```text
 $ sed "40d" examples/authority-delegation.ttl \
-    | kee check - --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl
-FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 7)
+    | kee check - --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 8)
 ...
 	Focus Node: ex:authority-record-priya-standards-chair
 	Result Path: kee:authorityEvidence
@@ -161,7 +161,7 @@ The accountable-root obligation has its own published negative case:
 
 ```text
 $ kee check fixtures/invalid/authority-delegation-untyped-grantee-no-chain.ttl \
-    --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl
+    --shapes shacl/authority-delegation-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
 FAIL fixtures/invalid/authority-delegation-untyped-grantee-no-chain.ttl (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 5)
 ...
 	Source Shape: kee:SoftwareAgentAuthorityRootShape
@@ -176,7 +176,7 @@ FAIL fixtures/invalid/authority-delegation-untyped-grantee-no-chain.ttl (sh:Viol
 ex:authority-record-priya-standards-chair kee:governedArtifact ex:runbook-incident-triage-v3 .
 ```
 
-Appended to the file and validated as above, the result is unchanged: `PASS` with 7 focus nodes. The two chair IRIs are left as they are. Declaring them the same resource is a modelling decision the examples do not make, and an identity assertion is not the kind of bridge this page adds; a reader who needs the promotion attributed to the grantee writes that attribution with the grantee's IRI.
+Appended to the file and validated as above, the result is unchanged: `PASS` with 8 focus nodes. The two chair IRIs are left as they are. Declaring them the same resource is a modelling decision the examples do not make, and an identity assertion is not the kind of bridge this page adds; a reader who needs the promotion attributed to the grantee writes that attribution with the grantee's IRI.
 
 ## Step 3. A contradiction is recorded, not resolved
 
@@ -209,15 +209,15 @@ ex:side-evidence-payments-runbook
 
 **What is kept separate.** The record names both sides, pairs each side with its evidence through a Web Annotation node so no pairing has to be inferred from parallel lists (Section 13.1), and classifies the cause: an evidence conflict, "a difference in risk framing, not an error on either side". A recorded contradiction is not a logical inconsistency (**NC-08**); which it is, is read from `kee:causeType`, and the published contradiction-cause scheme in `schemas/skos/contradiction-types.ttl` reserves `DirectContradiction` for "incompatible claims within the same scope, context, and time frame". The record's own `kee:lifecycleState` is its review status, "distinct from the lifecycle state of either conflicting artifact" (the shape's words), so recording the conflict changes neither runbook's state. Resolution is a separate record: the shape admits a `kee:resolutionOutcome` link to it at `sh:Info`, and the example has none, because nothing has been resolved (Section 13.1). An authorized artifact can be contested without losing its authority (**NC-04**): `examples/authority-delegation.ttl`, lines 120–130, records a `kee:ContestedAuthorityClaim` with two claimants over the escalation-threshold scope and links this very contradiction record through `kee:knownContradiction`, while Priya's grant above stands.
 
-**What checks it.** `kee:ContradictionRecordsProfileShape` in `shacl/contradiction-records-profile.ttl` requires at least two `kee:conflictingArtifact` values, one review status, a profile declaration and the three provenance properties; validates each `dcterms:hasPart` node against `kee:ContradictionSideEvidenceShape` (exactly one target, at least one body); and recommends `kee:causeType` and a description at `sh:Warning`.
+**What checks it.** `kee:ContradictionRecordsProfileShape` in `shacl/contradiction-records-profile.ttl` requires at least two `kee:conflictingArtifact` values, one review status, a profile declaration and the three provenance properties; validates each `dcterms:hasPart` node against `kee:ContradictionSideEvidenceShape` (exactly one target, at least one body); and recommends `kee:causeType` and a description at `sh:Warning`. The example declares its profile with the legacy `kee:profileConformance` carrier, which the shape reports at `sh:Warning` and which leaves the record conforming (Section 8.1).
 
 ```text
-$ kee check examples/contradiction-records.ttl --shapes shacl/contradiction-records-profile.ttl
-PASS examples/contradiction-records.ttl (sh:Violation 0, sh:Warning 0, sh:Info 0, other 0; focus nodes 1)
+$ kee check examples/contradiction-records.ttl --shapes shacl/contradiction-records-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+PASS examples/contradiction-records.ttl (sh:Violation 0, sh:Warning 1, sh:Info 0, other 0; focus nodes 1)
 [exit 0]
 
-$ kee check fixtures/invalid/contradiction-records-missing-second-artifact.ttl --shapes shacl/contradiction-records-profile.ttl
-FAIL fixtures/invalid/contradiction-records-missing-second-artifact.ttl (sh:Violation 1, sh:Warning 1, sh:Info 0, other 0; focus nodes 1)
+$ kee check fixtures/invalid/contradiction-records-missing-second-artifact.ttl --shapes shacl/contradiction-records-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+FAIL fixtures/invalid/contradiction-records-missing-second-artifact.ttl (sh:Violation 1, sh:Warning 2, sh:Info 0, other 0; focus nodes 1)
 ...
 	Result Path: kee:conflictingArtifact
 	Message: A contradiction record must have at least two kee:conflictingArtifact IRIs.
@@ -271,8 +271,8 @@ ex:scope-org-wide-engineering
 **What checks it.** `kee:PromotionProfileShape` in `shacl/promotion-profile.ttl` requires exactly one `kee:sourceScope`, exactly one `kee:scope` and, with the message "Promotion requires explicit authority evidence separate from provenance", `kee:authorityEvidence`; two `sh:sparql` constraints require that the source reach the target through one or more `skos:broader` edges and that the two scopes not be mutually broader. It composes `kee:GovernanceTransitionProfileShape`. Whether every known contradiction was carried forward is a procedural obligation the shape cannot check (Section 13.2); the traceability page names the test that does.
 
 ```text
-$ kee check examples/promotion.ttl --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl
-PASS examples/promotion.ttl (sh:Violation 0, sh:Warning 0, sh:Info 0, other 0; focus nodes 1)
+$ kee check examples/promotion.ttl --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+PASS examples/promotion.ttl (sh:Violation 0, sh:Warning 0, sh:Info 0, other 0; focus nodes 2)
 [exit 0]
 ```
 
@@ -289,8 +289,8 @@ Remove the authority basis (line 35) and the record is an unauthorized widening,
 
 ```text
 $ sed "35d" examples/promotion.ttl \
-    | kee check - --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl
-FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 1)
+    | kee check - --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 2)
 ...
 	Focus Node: ex:promotion-record-runbook-incident-triage-v3
 	Result Path: kee:authorityEvidence
@@ -303,8 +303,8 @@ Swap the two scopes (lines 36 and 38) so the record narrows instead of widening:
 ```text
 $ sed -e "36s|ex:scope-org-wide-engineering|ex:scope-team-observability|" \
       -e "38s|ex:scope-team-observability|ex:scope-org-wide-engineering|" examples/promotion.ttl \
-    | kee check - --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl
-FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 1)
+    | kee check - --shapes shacl/promotion-profile.ttl --shapes shacl/governance-transition-profile.ttl --shapes shacl/governance-record-review-status-constraints.ttl
+FAIL - (sh:Violation 1, sh:Warning 0, sh:Info 0, other 0; focus nodes 2)
 ...
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Violation

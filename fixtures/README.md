@@ -49,6 +49,7 @@ Several fixtures fail for more than one reason at once (a file missing its eligi
 | `lifecycle-crosswalk-missing-source-vocabulary.ttl` | `lifecycle-crosswalk-profile.ttl` | `kee:sourceVocabulary` (MinCount) |
 | `promotion-missing-governed-artifact.ttl` | `governance-transition-profile.ttl` | `kee:governedArtifact` (MinCount), inherited by the promotion record through multi-typing |
 | `promotion-missing-source-scope.ttl` | `promotion-profile.ttl` | `kee:sourceScope` (MinCount) |
+| `promotion-generic-review-status.ttl` | `governance-record-review-status-constraints.ttl` | `kee:lifecycleState` (In): a generic lifecycle value as the review status, rejected only when the review-status constraints are composed in |
 | `scientific-claim-missing-label.ttl` | `scientific-claim-profile.ttl` | `rdfs:label` (MinCount); `skos:definition` (MinCount) |
 | `scientific-claim-missing-lifecycle.ttl` | `scientific-claim-profile.ttl` | `kee:lifecycleState` (MinCount) |
 | `scientific-claim-missing-provenance.ttl` | `scientific-claim-profile.ttl` | `prov:wasAttributedTo` (MinCount) |

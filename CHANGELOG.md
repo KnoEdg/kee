@@ -6,35 +6,46 @@ KEE follows Semantic Versioning 2.0.0 with a stricter pre-1.0 compatibility prom
 
 This changelog is informative release guidance. Normative force remains in the published specification and in the Accepted / Normative profiles.
 
-## [0.14.1] — 2026-12-15
+## [0.14.2] — 2026-12-16
 
-Published specification: [`docs/specs/KEE-Specification-v0.14.1.md`](docs/specs/KEE-Specification-v0.14.1.md), with its informative annexes [`docs/specs/KEE-Specification-v0.14.1-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.1-release-governance-annex.md) (Annex A) and [`docs/specs/KEE-Specification-v0.14.1-entity-annex.md`](docs/specs/KEE-Specification-v0.14.1-entity-annex.md) (Annex B).
-Published public API: [`normative-api/v0.14.1.json`](normative-api/v0.14.1.json).
+Published specification: [`docs/specs/KEE-Specification-v0.14.2.md`](docs/specs/KEE-Specification-v0.14.2.md), with its informative annexes [`docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md) (Annex A) and [`docs/specs/KEE-Specification-v0.14.2-entity-annex.md`](docs/specs/KEE-Specification-v0.14.2-entity-annex.md) (Annex B).
+Published public API: [`normative-api/v0.14.2.json`](normative-api/v0.14.2.json).
 
-MINOR release relative to v0.11.0, the last public release. Versions 0.12.0 and 0.14.0 were cut and not released, and 0.13.0 named an experiment that was closed without a release, so none of those numbers is published; this release carries their content. Relative to the unreleased 0.14.0 it changes no conformance behaviour.
+MINOR release relative to v0.11.0, the last public release. Versions 0.12.0, 0.14.0 and 0.14.1 were cut and not released, and 0.13.0 named an experiment that was closed without a release, so none of those numbers is published; this release carries their content. 0.14.1 was replaced before release, after a review of its publication pull request; relative to 0.14.1, this release changes no requirement, term, Capability Level or profile status.
+
+### Conformance-behaviour changes relative to v0.11.0
+
+The specification, Section 0, lists five. One rejects data, two are tolerated warnings, one is a promotion, and one only removes warnings.
+
+1. **Rejection, `sh:Violation` (Section 9.2).** The composed review-status shape, [`shacl/governance-record-review-status-constraints.ttl`](shacl/governance-record-review-status-constraints.ttl), now rejects a generic `https://w3id.org/kee/lifecycle#` value on the four governance-record classes. v0.11.0 announced this as its last dual-read version and named v0.12.0 the first rejecting version; v0.12.0 was cut and not released, so v0.14.2 is the first public release that rejects. The fixture moves from `fixtures/warning/` to `fixtures/invalid/`, and a second negative fixture, [`fixtures/invalid/promotion-generic-review-status.ttl`](fixtures/invalid/promotion-generic-review-status.ttl), shows the rejection on a Promotion record.
+2. **Tolerated warnings, `sh:Warning`, in three Accepted / Normative profiles (Section 16.4).** The Assertion Metadata, Scientific Claim and Software Engineering shapes each gain two reporting-only checks on `kee:lifecycleState`. No conformance outcome changes.
+3. **Promotion (Section 19): the Governance Transition Profile is Accepted / Normative** and enters the public normative API. A record of a governed change, with its governed artifact, new state, generating activity, responsible agent and time, now binds a claimant; the shape does not require authority evidence or a rationale. Section 19 states what the evidence for the promotion shows, its limits, and that it is not public.
+4. **Tolerated warning, `sh:Warning`, in a Draft / Non-Normative profile (Section 8.1).** The Contradiction Records Profile reports the legacy `kee:profileConformance` carrier.
+5. **Warnings removed only, in a Draft profile (Section 10).** The Decision Profile's context and rationale checks are met by section roles and standard carriers as well as by the legacy annotation. The node kind is checked on the qualifying section only, so an unrelated part does not trigger either warning.
 
 ### Added
 
-- **Conformance-behaviour change (Section 19): the Governance Transition Profile is Accepted / Normative.** A record of a governed change, with its governed artifact, new state, generating activity, responsible agent and time, now binds a claimant; the shape does not require authority evidence or a rationale (Section 19). Profile status is listed in [`docs/profiles/README.md`](docs/profiles/README.md).
-- **Two contradiction-cause values**, `CausePending` and `CauseUndetermined`, in [`schemas/skos/contradiction-types.ttl`](schemas/skos/contradiction-types.ttl), and a pattern for recording comparison outcomes between artifacts (Contradiction Records Profile, Draft / Non-Normative).
+- **Two contradiction-cause values**, `CausePending` and `CauseUndetermined`, in [`schemas/skos/contradiction-types.ttl`](schemas/skos/contradiction-types.ttl). Section 10 states the Contradiction Records Profile's comparison rule (EARL 1.0 outcome values) and its rule on absence, so the specification stays self-contained (Draft / Non-Normative).
 - **The decision-section-role scheme**, [`schemas/skos/decision-section-role.ttl`](schemas/skos/decision-section-role.ttl), seven concepts used on a decision record's sections (Decision Profile, Draft).
-- **Annex B**, the Entity Framework Specification, carried as an informative annex and edited for publication. It creates no obligation on a KEE implementation. Its opening section says where the text came from and how Entity relates to W3C PROV.
-- **Conformance-behaviour change (Section 16.4): reporting-only lifecycle guards** on three Accepted / Normative profiles (Assertion Metadata, Scientific Claim, Software Engineering), at `sh:Warning`. No conformance outcome changes.
-- Fixtures for the guards and for the review-status rejection, listed in [`fixtures/README.md`](fixtures/README.md).
+- **Section 15.7 defines an implementation independent of the KEE reference assets.** No requirement is added.
+- **Annex B**, the Entity Framework Specification, carried as an informative annex and edited for publication. It creates no obligation on a KEE implementation. Its opening section says where the text came from and how the Entity boundary relates to W3C PROV.
+- **The README compares KEE with DCAT 3, RO-Crate 1.2 and SHACL**: what KEE reuses from each, what it adds, and what is not yet shown.
+- Fixtures for the guards and for the review-status rejections, listed in [`fixtures/README.md`](fixtures/README.md).
 
 ### Changed
 
-- **Eidos is renamed Entity, aligned with W3C PROV.** The responsibility boundary for entity, agency, identity and decision concerns is called Entity, and KEE expands to Knowledge, Epistemics & Entities. Where KEE needs a class for an entity or an agent, it uses `prov:Entity` and `prov:Agent` as [PROV-O](https://www.w3.org/TR/prov-o/) defines them; PROV is the authority for both, and KEE gives them no narrower or competing meaning. Entity names an area of responsibility, not a class of its own, and it is not the top-level category `entity` of any foundational ontology. Annex B points to XwkOnt, the public crosswalk ontology, for comparing foundational ontologies.
-- **Conformance-behaviour change (Section 9.2).** The composed review-status shape, [`shacl/governance-record-review-status-constraints.ttl`](shacl/governance-record-review-status-constraints.ttl), now rejects (`sh:Violation`) a generic `https://w3id.org/kee/lifecycle#` value on the four governance-record classes. v0.11.0 announced this as its last dual-read version and named v0.12.0 the first rejecting version; v0.12.0 was cut and not released, so v0.14.1 is the first public release that rejects. The fixture for it moves from `fixtures/warning/` to `fixtures/invalid/`.
-- **Conformance-behaviour change (Section 8.1).** The Contradiction Records Profile reports the legacy `kee:profileConformance` carrier at `sh:Warning`. Draft / Non-Normative profile.
-- **Conformance-behaviour change (Section 10).** The Decision Profile's context and rationale checks are met by section roles and standard carriers as well as by the legacy annotation. The change only removes warnings. Draft profile.
-- Shape-contract version moves to 0.14.0, declared by the public-API manifest alone.
+- **Eidos is renamed Entity, aligned with W3C PROV.** KEE expands to Knowledge, Epistemics & Entities. Where the word could be read as a class, the text writes the **Entity boundary**, the area of responsibility for entity and agency concerns, and writes the class as `prov:Entity`. In KEE's RDF representation, entities and agents are typed with [PROV-O](https://www.w3.org/TR/prov-o/)'s `prov:Entity` and `prov:Agent` as PROV-O defines them; this adds no requirement, domain classes may be used alongside, and a representation that is not RDF need not use PROV classes. The Entity boundary is not the top-level category `entity` of any foundational ontology; Annex B points to XwkOnt, the public crosswalk ontology, for comparing foundational ontologies.
+- **Annex B's EFS-041 reads with PROV.** Responsibility recorded as a PROV association or attribution keeps the meaning PROV-O gives it; authority, authorization, organizational accountability and legal responsibility each need their own evidence.
+- **The Governance Transition Profile is labelled Accepted / Normative** in its shape graph, example, the review-status scheme and its term declarations, matching Section 19.
+- **The public-API manifest states the standing of each owning profile** of the review-status rejection: Governance Transition is inside the public normative API, the other three are outside it.
+- **The Promotion composition command** in [`shacl/README.md`](shacl/README.md) loads the review-status constraints, and the worked example's commands do the same.
+- Shape-contract version moves to 0.14.2, declared by the public-API manifest alone.
 
 ### Known weaknesses
 
 - **One consumer.** The new values, the comparison pattern and the section-role scheme were each decided from one downstream pack of the same steward.
-- **The Governance Transition promotion rests on thin evidence:** one producer, from the same steward as the reference validator.
-- **Some identifiers do not resolve.** The version identifiers from v0.10.0 to v0.14.1, the three namespaces added at v0.11.0 and the decision-section-role namespace have no redirect rule or were not shown to resolve. Section 18.7 states which identifiers resolve.
+- **The Governance Transition promotion rests on thin evidence that is not public:** one producer, from the same steward as the reference validator. Section 19 states what its evidence record shows and what it does not.
+- **Some identifiers do not resolve.** The version identifiers from v0.10.0 to v0.14.2, the three namespaces added at v0.11.0 and the decision-section-role namespace have no redirect rule or were not shown to resolve. Section 18.7 states which identifiers resolve.
 
 ### Compatibility
 

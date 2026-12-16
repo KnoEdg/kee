@@ -12,7 +12,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 
 # KEE Governance Transition Profile SHACL Shapes
-# Status: Draft / Non-Normative
+# Status: Accepted / Normative (specification Section 19)
 # Repository path: shacl/governance-transition-profile.ttl
 #
 # Semantic-surface rule: new writes use dcterms:conformsTo for

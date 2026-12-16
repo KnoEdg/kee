@@ -207,7 +207,10 @@ kee:DecisionProfileShape
 # roles, each satisfied by the legacy SKOS annotation or by one of the DCMI
 # alternatives the property shapes above name: dcterms:description (context or
 # summary) or dcterms:hasPart (structured ADR sections). Each alternative also
-# checks its node kind, so a malformed value does not satisfy the check. Each
+# checks its node kind, so a malformed value does not satisfy the check: the
+# description must be a literal, and the qualifying section an IRI. Other
+# dcterms:hasPart values are not constrained here, so a decision with one
+# qualifying section and a part of another kind still meets the check. Each
 # is a node shape of its own so that it reports at sh:Warning, the severity of
 # the legacy checks it replaces: an sh:or on DecisionProfileShape would report
 # at that shape's severity, which is the default, sh:Violation.
@@ -220,8 +223,9 @@ kee:DecisionContextShape
     sh:or (
         [ sh:path skos:scopeNote; sh:minCount 1 ]
         [ sh:path dcterms:description; sh:minCount 1; sh:nodeKind sh:Literal ]
-        [ sh:path dcterms:hasPart; sh:minCount 1; sh:nodeKind sh:IRI;
-          sh:qualifiedValueShape [ sh:or ( [ sh:class deo:Background ] [ sh:class deo:ProblemStatement ] ) ];
+        [ sh:path dcterms:hasPart; sh:minCount 1;
+          sh:qualifiedValueShape [ sh:nodeKind sh:IRI;
+              sh:or ( [ sh:class deo:Background ] [ sh:class deo:ProblemStatement ] ) ];
           sh:qualifiedMinCount 1 ]
     );
     sh:message "A decision should have a dcterms:description literal or a section IRI, linked with dcterms:hasPart, typed deo:Background or deo:ProblemStatement; a legacy skos:scopeNote annotation is also accepted."@en.
@@ -233,8 +237,8 @@ kee:DecisionRationaleShape
     sh:severity sh:Warning;
     sh:or (
         [ sh:path skos:changeNote; sh:minCount 1 ]
-        [ sh:path dcterms:hasPart; sh:minCount 1; sh:nodeKind sh:IRI;
-          sh:qualifiedValueShape [ sh:or (
+        [ sh:path dcterms:hasPart; sh:minCount 1;
+          sh:qualifiedValueShape [ sh:nodeKind sh:IRI; sh:or (
               [ sh:path dcterms:type; sh:hasValue dsr:Rationale ]
               [ sh:path dcterms:type; sh:hasValue dsr:Consequences ] ) ];
           sh:qualifiedMinCount 1 ]

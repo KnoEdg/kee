@@ -1,7 +1,7 @@
-# KEE Specification v0.14.1 — Annex B: Entity Framework Specification (Informative)
+# KEE Specification v0.14.2 — Annex B: Entity Framework Specification (Informative)
 
-Status: Informative annex to `docs/specs/KEE-Specification-v0.14.1.md`\
-Version: 0.14.1\
+Status: Informative annex to `docs/specs/KEE-Specification-v0.14.2.md`\
+Version: 0.14.2\
 Date: 2026-12-15
 
 ---
@@ -10,11 +10,11 @@ Date: 2026-12-15
 
 This annex carries the Entity Framework Specification: the framework contract for KEE's Entity responsibility boundary, which covers entity, agency, sovereignty, intent, identity, responsibility, policy, decision and continuity concerns (specification, Section 5).
 
-**Entity and W3C PROV.** Entity names an area of responsibility, not a class. Where a KEE artifact needs a class for an entity or an agent, it uses W3C PROV's `prov:Entity` as PROV-O defines it, "a physical, digital, conceptual, or other kind of thing with some fixed aspects", and `prov:Agent`, "something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity" (PROV-O, https://www.w3.org/TR/prov-o/). PROV is the authority for both classes. Neither this annex nor the specification defines an entity class or gives `prov:Entity` a narrower or competing meaning; the Entity boundary governs how KEE composes PROV and other established standards for the concerns above, and forbids new primitives (Section 6.1). Entity is also not the top-level category `entity` of any foundational ontology.
+**Entity and W3C PROV.** The Entity boundary names an area of responsibility, not a class. In this annex, whose subject is the boundary, a capitalized Entity means the boundary and `prov:Entity` means the class. The name follows `prov:Entity`: the boundary reuses PROV's `prov:Entity` and `prov:Agent`, and PROV's association and attribution, unchanged, and what it adds is not a class but the distinctions that must stay apart for those things and agents, such as role, delegated authority, credential and legal responsibility (EFS-040 and EFS-041). Where KEE's RDF representation needs a class for an entity or an agent, it uses W3C PROV's `prov:Entity` as PROV-O defines it, "a physical, digital, conceptual, or other kind of thing with some fixed aspects", and `prov:Agent`, "something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity" (PROV-O, https://www.w3.org/TR/prov-o/). PROV is the authority for both classes. This names the classes KEE's RDF representation uses and adds no requirement: a conforming artifact may type the same things with domain classes as well, and a representation that is not RDF need not use PROV classes. Neither this annex nor the specification defines an entity class or gives `prov:Entity` a narrower or competing meaning; the Entity boundary governs how KEE composes PROV and other established standards for the concerns above, and forbids new primitives (Section 6.1). Entity is also not the top-level category `entity` of any foundational ontology.
 
-**Standing.** **Nothing in this annex creates an obligation on an implementation.** The annex is Informative at v0.14.1. Its requirement statements use the key words of Section 0 to say what an artifact claiming conformance to this framework contract does; that claim is voluntary and is not a KEE conformance claim. Where this annex and the specification differ, the specification controls. The annex is outside the public normative API (`normative-api/v0.14.1.json`). A later release may promote it on the evidence rule used for profiles.
+**Standing.** **Nothing in this annex creates an obligation on an implementation.** The annex is Informative at v0.14.2. Its requirement statements use the key words of Section 0 to say what an artifact claiming conformance to this framework contract does; that claim is voluntary and is not a KEE conformance claim. Where this annex and the specification differ, the specification controls. The annex is outside the public normative API (`normative-api/v0.14.2.json`). A later release may promote it on the evidence rule used for profiles.
 
-**Where the text came from.** The text was developed as a separate specification, the Eidos Framework Specification v0.4.0-alpha, and KEE v0.12.0 and v0.14.0, which were cut and not released, carried it under that name. v0.14.1 renamed the boundary from Eidos to Entity, stated its relation to PROV and edited the text for publication within KEE: the history of the separate specification, its own decision records and its evidence records are not carried. The requirement identifiers EFS-001 to EFS-064 and the section numbers are kept, so that a citation of "Annex B, Section n" or of a requirement identifier still holds. The requirements that governed the text's publication and versioning as a separate specification do not apply within KEE (Section 19). Its KEE baseline is v0.14.1. The one external work it relies on, XwkOnt, the crosswalk ontology, is public (Section 6.2).
+**Where the text came from.** The text was developed as a separate specification, the Eidos Framework Specification v0.4.0-alpha, and KEE v0.12.0 and v0.14.0, which were cut and not released, carried it under that name. v0.14.1, also cut and not released, renamed the boundary from Eidos to Entity, stated its relation to PROV and edited the text for publication within KEE: the history of the separate specification, its own decision records and its evidence records are not carried. The requirement identifiers EFS-001 to EFS-064 and the section numbers are kept, so that a citation of "Annex B, Section n" or of a requirement identifier still holds; EFS-041 is reworded at v0.14.2 to read with PROV association and attribution, and its identifier names the reworded text. The requirements that governed the text's publication and versioning as a separate specification do not apply within KEE (Section 19). Its KEE baseline is v0.14.2. The one external work it relies on, XwkOnt, the crosswalk ontology, is public (Section 6.2).
 
 ---
 
@@ -22,7 +22,7 @@ This annex carries the Entity Framework Specification: the framework contract fo
 
 ## 0. Document status and normative language
 
-This text states the Entity framework contract within KEE v0.14.1. It changes only in a KEE release, under KEE's versioning rules (Section 19).
+This text states the Entity framework contract within KEE v0.14.2. It changes only in a KEE release, under KEE's versioning rules (Section 19).
 
 It is deliberately small in semantic scope. It establishes a framework contract, not an entity, identity, continuity, sovereignty, or agency model.
 
@@ -34,7 +34,7 @@ A conformance claim against this framework contract is the claimant's own declar
 
 Entity is the responsibility boundary of KEE for entity and agency concerns. It is not a layer, an ontology, or, by itself, a normative definition of sovereignty, entity qualification, agency, autonomy, identity, privacy, control, ownership, authority, responsibility, continuity, or legal personhood.
 
-KEE v0.14.1 §5 describes Entity as "the responsibility boundary for entity, agency, sovereignty, intent, identity, responsibility, policy, decision, and continuity concerns" and states that these project boundaries "SHALL NOT be interpreted as mandatory KEE-owned ontology layers or as requiring every conforming artifact or profile to instantiate KEE-owned semantic layers for identity, agency, provenance, policy, credentials, time, evidence, or decisions." This specification adopts KEE's description as the architectural position.
+KEE v0.14.2 §5 describes the Entity boundary as "the responsibility boundary for entity, agency, sovereignty, intent, identity, responsibility, policy, decision, and continuity concerns" and states that these project boundaries "SHALL NOT be interpreted as mandatory KEE-owned ontology layers or as requiring every conforming artifact or profile to instantiate KEE-owned semantic layers for identity, agency, provenance, policy, credentials, time, evidence, or decisions." This specification adopts KEE's description as the architectural position.
 
 This specification governs how Entity work:
 
@@ -52,7 +52,7 @@ This specification governs how Entity work:
 
 ## 2. Position within KEE
 
-KEE is the combined KnoEdg + Entity framework. KEE v0.14.1 §0: "KnoEdg and Entity are architectural responsibility boundaries, not mandatory duplicate semantic layers." This annex is informative within KEE: Entity work declares the KEE baseline it relies on (EFS-003), and KEE takes no dependency on this annex. KnoEdg is the responsibility boundary for epistemic-governance and organizational-memory concerns. Entity is the responsibility boundary for entity, agency, sovereignty, intent, identity, responsibility, policy, decision, and continuity concerns, developed under KEE's prior-art-first, compositional, profile-based discipline. Entity is not an ontology and owns no mandatory semantic layer; for the things and agents its concerns are about it uses PROV (Section B.0).
+KEE is the combined KnoEdg + Entity framework. KEE v0.14.2 §0: "KnoEdg and Entity are architectural responsibility boundaries, not mandatory duplicate semantic layers." This annex is informative within KEE: Entity work declares the KEE baseline it relies on (EFS-003), and KEE takes no dependency on this annex. KnoEdg is the responsibility boundary for epistemic-governance and organizational-memory concerns. The Entity boundary is the responsibility boundary for entity, agency, sovereignty, intent, identity, responsibility, policy, decision, and continuity concerns, developed under KEE's prior-art-first, compositional, profile-based discipline. The Entity boundary is not an ontology and owns no mandatory semantic layer; for the things and agents its concerns are about it uses PROV (Section B.0).
 
 Entity is not a separate framework competing with KEE and is not an ontology merely because its work may reference ontologies, vocabularies, identifiers, credentials, legal concepts, agent models, or knowledge-representation standards.
 
@@ -85,7 +85,7 @@ This baseline does not accept a residual Entity profile, new vocabulary, schema,
 
 Entity does not define, through this specification:
 
-- a class of entities of its own, or any root class: where a class is needed, PROV's `prov:Entity` and `prov:Agent` are used as PROV defines them (Section B.0);
+- a class of entities of its own, or any root class: where KEE's RDF representation needs a class, PROV's `prov:Entity` and `prov:Agent` are used as PROV defines them (Section B.0);
 - an upper ontology or neutral ontology-integration abstraction;
 - an Entity ontology;
 - an identity, identifier, continuity, sovereignty, legal-person, responsibility, operational-identity, workload, or AI-agent model;
@@ -192,7 +192,7 @@ The declared KEE baseline owns:
 
 **EFS-015:** Use of a Draft or Draft / Non-Normative Design Note KEE profile MUST preserve its declared status. Entity MUST NOT promote a KEE profile by reference or describe it as an accepted conformance standard.
 
-At KEE v0.14.1 the ownership above corresponds to the shared-dimension ownership contract of KEE §7.0 and the seventeen non-collapse rules `NC-01` through `NC-17` of KEE §7.1. Of the KEE profiles Entity work has composed, the Assertion Metadata and Governance Transition Profiles are Accepted / Normative; the Authority and Delegation, Artifact Identity and Granularity, Historical and Bitemporal Querying, Contradiction Records, and Lifecycle Crosswalk Profiles are Draft / Non-Normative, and the Organizational Memory Profile is Draft (KEE §19). EFS-015 applies to each Draft or Draft / Non-Normative profile.
+At KEE v0.14.2 the ownership above corresponds to the shared-dimension ownership contract of KEE §7.0 and the seventeen non-collapse rules `NC-01` through `NC-17` of KEE §7.1. Of the KEE profiles Entity work has composed, the Assertion Metadata and Governance Transition Profiles are Accepted / Normative; the Authority and Delegation, Artifact Identity and Granularity, Historical and Bitemporal Querying, Contradiction Records, and Lifecycle Crosswalk Profiles are Draft / Non-Normative, and the Organizational Memory Profile is Draft (KEE §19). EFS-015 applies to each Draft or Draft / Non-Normative profile.
 
 ## 8. External responsibility boundaries
 
@@ -249,7 +249,7 @@ Entity artifacts MUST preserve distinctions whenever the distinguished concepts 
 
 **EFS-022:** Where a representation cannot preserve a required distinction, the artifact MUST disclose the loss and MUST NOT claim semantic or interoperability conformance for that distinction.
 
-Informative cross-reference to KEE v0.14.1 §7.1. Where an Entity distinction above and a KEE non-collapse rule name the same separation, the stable KEE identifier may be cited: item 2 composes with `NC-01`, `NC-02`, and `NC-03`; item 3 with `NC-04`, `NC-05`, `NC-06`, `NC-07`, and `NC-15`; item 4 with `NC-13`; item 6 with `NC-10`; item 8 with `NC-12`. `NC-14` (accepted decision versus specification integration) corresponds to EFS-008 rather than to any item here. Items 1, 5, and 7 name entity-side distinctions that KEE's rules do not enumerate. The identifiers add no obligation (KEE §7.1), and an Entity artifact that does not use them is not deficient.
+Informative cross-reference to KEE v0.14.2 §7.1. Where an Entity distinction above and a KEE non-collapse rule name the same separation, the stable KEE identifier may be cited: item 2 composes with `NC-01`, `NC-02`, and `NC-03`; item 3 with `NC-04`, `NC-05`, `NC-06`, `NC-07`, and `NC-15`; item 4 with `NC-13`; item 6 with `NC-10`; item 8 with `NC-12`. `NC-14` (accepted decision versus specification integration) corresponds to EFS-008 rather than to any item here. Items 1, 5, and 7 name entity-side distinctions that KEE's rules do not enumerate. The identifiers add no obligation (KEE §7.1), and an Entity artifact that does not use them is not deficient.
 
 ## 11. Entity-originating artifacts in KEE governance
 
@@ -313,13 +313,13 @@ KEE owns representation of explicitly delegated software-agent authority over go
 
 **EFS-040:** Agent kind, performed role, responsible activity, delegated governance authority, operational credential, runtime authorization, intent, autonomy, and legal responsibility MUST remain distinct.
 
-**EFS-041:** Authentication, possession of a credential, control of a key, execution of an action, authorship, or provenance MUST NOT imply authority or responsibility.
+**EFS-041:** Authentication, possession of a credential, control of a key, execution of an action, authorship, or provenance MUST NOT by itself establish authority, authorization, organizational accountability, or legal responsibility; each needs its own evidence. Responsibility in the sense of W3C PROV, an association of an agent with an activity or an attribution of an entity to an agent, is recorded as PROV-O defines it and carries none of these.
 
 **EFS-042:** Redeployment, credential rotation, service-account reuse, model update, process restart, or identifier persistence MUST NOT establish software-agent, workload, organizational, or legal continuity.
 
 **EFS-043:** Entity MUST NOT define an operational-identity model, workload model, AI-agent taxonomy, authentication protocol, authorization engine, or policy-enforcement model absent a separately accepted evidence path satisfying Section 6.
 
-Under KEE v0.14.1 §12.3 (the obligation and its `sh:Violation` severity date from v0.10.0), a grantee of governance authority that is not itself a `prov:Person` or `prov:Organization` must resolve through its declared delegation chain to such an accountable root, and the KEE reference shape reports failure at `sh:Violation`; the owning Authority and Delegation Profile remains Draft / Non-Normative. That obligation is KEE's. Entity neither adds to it nor waives it. An Entity artifact that claims a KEE structural authority result for a non-person agent reports that result under KEE's rules and EFS-015.
+Under KEE v0.14.2 §12.3 (the obligation and its `sh:Violation` severity date from v0.10.0), a grantee of governance authority that is not itself a `prov:Person` or `prov:Organization` must resolve through its declared delegation chain to such an accountable root, and the KEE reference shape reports failure at `sh:Violation`; the owning Authority and Delegation Profile remains Draft / Non-Normative. That obligation is KEE's. Entity neither adds to it nor waives it. An Entity artifact that claims a KEE structural authority result for a non-person agent reports that result under KEE's rules and EFS-015.
 
 ## 17. Conformance model
 
@@ -378,7 +378,7 @@ EFS-050's failure clause admits two readings: a defect in an experimental repres
 
 EFS-061 narrows what may count as EFS-050's failure. No conformer could have relied on the excluded reading: EFS-048 through EFS-051 gate Entity's own candidate decisions, EFS-049 already required evidence that documentation and composition are insufficient, and no candidate has advanced under either reading.
 
-KEE v0.14.1 §15.7 states the corresponding gate for a KEE profile promotion: evidence "from at least two independently implemented producers/consumers, or from one implementation independent of the KEE reference assets." EFS-050's second alternative, one implementation and an independent consumer, is the Entity form of the same gate; EFS-050 additionally requires the reproducible failure EFS-061 defines.
+KEE v0.14.2 §15.7 states the corresponding gate for a KEE profile promotion: evidence "from at least two independently implemented producers/consumers, or from one implementation independent of the KEE reference assets." EFS-050's second alternative, one implementation and an independent consumer, is the Entity form of the same gate; EFS-050 additionally requires the reproducible failure EFS-061 defines.
 
 ## 19. Versioning, amendment, supersession, and publication
 
@@ -396,11 +396,11 @@ The decisions this text integrated were recorded while it was a separate specifi
 
 ## 21. What this baseline does not yet standardize
 
-No residual Entity semantic or implementation capability is standardized at KEE v0.14.1.
+No residual Entity semantic or implementation capability is standardized at KEE v0.14.2.
 
 In particular, this baseline provides no accepted:
 
-- root class or entity definition of its own (PROV's `prov:Entity` is used where a class is needed);
+- root class or entity definition of its own (PROV's `prov:Entity` is used where KEE's RDF representation needs a class);
 - ontology, vocabulary, context, schema, predicate, field set, or serialization;
 - identifier, alias, pseudonym, name, representation, or referent crosswalk;
 - continuity-assertion interchange;
@@ -412,7 +412,7 @@ In particular, this baseline provides no accepted:
 
 The absence of these artifacts is intentional at this baseline because current evidence supports boundary and composition requirements but does not establish a residual interoperability gap.
 
-No exchange or implementation to date has shown a reproducible failure of documentation and composition for the three Section 18 candidates. That is consistent with KEE v0.14.1 §5, under which the KnoEdg and Entity boundaries are responsibility boundaries and "SHALL NOT be interpreted as mandatory KEE-owned ontology layers".
+No exchange or implementation to date has shown a reproducible failure of documentation and composition for the three Section 18 candidates. That is consistent with KEE v0.14.2 §5, under which the KnoEdg and Entity boundaries are responsibility boundaries and "SHALL NOT be interpreted as mandatory KEE-owned ontology layers".
 
 ## 22. Open work
 
@@ -424,7 +424,7 @@ Normative machine-checkable schemas or SHACL shapes remain appropriate only afte
 
 ### Sources
 
-- KEE v0.14.1 — `docs/specs/KEE-Specification-v0.14.1.md` (§0, §1.1, §5, §7.0, §7.1, §12.3, §15.7, §18, §19, §21), its release governance annex `docs/specs/KEE-Specification-v0.14.1-release-governance-annex.md`, and `normative-api/v0.14.1.json`
+- KEE v0.14.2 — `docs/specs/KEE-Specification-v0.14.2.md` (§0, §1.1, §5, §7.0, §7.1, §12.3, §15.7, §18, §19, §21), its release governance annex `docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md`, and `normative-api/v0.14.2.json`
 - `docs/profiles/README.md` (public profile status index)
 - W3C PROV-O: The PROV Ontology — https://www.w3.org/TR/prov-o/ (`prov:Entity`, `prov:Agent`)
 - XwkOnt, the crosswalk ontology — https://github.com/xwkont/xwkont (release `ontology-core-v0.3.0`)
