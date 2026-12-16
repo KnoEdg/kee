@@ -1,6 +1,6 @@
 # Non-collapse traceability
 
-**Informative / Non-Normative.** For each of the seventeen non-collapse rules in Section 7.1 of `docs/specs/KEE-Specification-v0.11.0.md`, this page names what demonstrates it: the shape constraint that checks what can be checked structurally, the published data it runs over, and the executable test that shows a consumer's output moving when the owning dimension moves and staying put when the neighbouring one does. The identifiers `NC-01` through `NC-17` are the naming surface `normative-api/v0.11.0.json` publishes as `nonCollapseRuleIdentifiers`; they add no obligation (Section 7.1).
+**Informative / Non-Normative.** For each of the seventeen non-collapse rules in Section 7.1 of `docs/specs/KEE-Specification-v0.14.3.md`, this page names what demonstrates it: the shape constraint that checks what can be checked structurally, the published data it runs over, and the executable test that shows a consumer's output moving when the owning dimension moves and staying put when the neighbouring one does. The identifiers `NC-01` through `NC-17` are the naming surface `normative-api/v0.14.3.json` publishes as `nonCollapseRuleIdentifiers`; they add no obligation (Section 7.1).
 
 Section 18.5, whose text the specification carries in its informative annex (Section A.4), requires the release suite to "demonstrate changed consumer outcomes when the independently governed input changes, over repository fixtures, shapes, or tooling output, rather than merely searching documentation for phrases". A shape constraint on its own is not that: a shape can require a dimension to be present and can refuse a value that belongs to another axis, but it cannot show a consumer reading one dimension and ignoring the other. That is what the tests do. So the test column is the behavioural evidence Section 18.5 counts, and the shape and data columns are the structural half a reader can reproduce from the published files alone.
 
@@ -49,8 +49,8 @@ Three places state the coverage, and they agree:
 
 | Where | What it says |
 |---|---|
-| `docs/specs/KEE-Specification-v0.11.0.md`, Section 18.5, carried in the informative annex, Section A.4 | "Behavioural coverage of the seventeen rules at this baseline is **fifteen of seventeen**. NC-01, NC-02, NC-04, NC-05, NC-07 through NC-17 are demonstrated." |
-| `normative-api/v0.11.0.json`, `nonCollapseBehaviouralCoverage` | `demonstrated: 15`, `total: 17`, `notDemonstrable: ["NC-03", "NC-06"]` |
+| `docs/specs/KEE-Specification-v0.14.3.md`, Section 18.5, carried in the informative annex, Section A.4 | "Behavioural coverage of the seventeen rules at this baseline is **fifteen of seventeen**. NC-01, NC-02, NC-04, NC-05, NC-07 through NC-17 are demonstrated." |
+| `normative-api/v0.14.3.json`, `nonCollapseBehaviouralCoverage` | `demonstrated: 15`, `total: 17`, `notDemonstrable: ["NC-03", "NC-06"]` |
 | this page | fifteen rows `demonstrated`, two `not demonstrable`, the same two |
 
 The table has fifteen rules with at least one consumer-side test, and those fifteen are exactly the ones Section 18.5 lists. The working repository keeps this page in step with a machine-readable index of the same rows (`non-collapse-evidence.json`, beside the API manifest); a test there fails if a rule in the manifest has no named test or shape, if a named test function or shape does not exist, or if this page omits an identifier, test or shape the index lists.

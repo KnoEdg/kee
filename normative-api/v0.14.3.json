@@ -1,0 +1,305 @@
+{
+  "version": "0.14.3",
+  "specification": "docs/specs/KEE-Specification-v0.14.3.md",
+  "supersedesCurrentVersionIdentifier": "0.14.2",
+  "changeType": "MINOR",
+  "changeTypeRelativeTo": "0.11.0",
+  "previousPublicRelease": "0.11.0",
+  "unreleasedCuts": {
+    "versions": [
+      "0.12.0",
+      "0.14.0",
+      "0.14.1",
+      "0.14.2"
+    ],
+    "note": "0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut as release candidates and not released. 0.14.3 is the first public release since 0.11.0 and carries their changes, listed below with the version each was first cut in. Relative to 0.14.2, 0.14.3 changes no requirement, term, Capability Level, shape or profile status; it names the Governance Transition Profile, not the core contract, as the owner of record of its terms for an implementation that claims it, and states in Section 19 a second evidence record of what the promoted profile's producer executes. Relative to 0.14.1, 0.14.2 changed no requirement, term, Capability Level or profile status; it corrected the Decision shape's node-kind check, the Governance Transition status labels, the Promotion composition command and the public-API standing in this manifest, states the Contradiction Records comparison and absence rules in Section 10, and defines in Section 15.7 the independence the Governance Transition promotion relies on, whose evidence Section 19 states is not public."
+  },
+  "normativeChange": true,
+  "implementationChangeRequired": true,
+  "selfContained": true,
+  "compatibilityPolicy": "strict pre-1.0 SemVer: a published PATCH release must not hide an incompatible change",
+  "acceptedProfiles": [
+    "assertion-metadata",
+    "governance-transition",
+    "scientific-claim",
+    "software-engineering"
+  ],
+  "profileStatuses": {
+    "software-engineering": "Accepted / Normative",
+    "scientific-claim": "Accepted / Normative",
+    "assertion-metadata": "Accepted / Normative",
+    "governance-transition": "Accepted / Normative",
+    "assertion": "Draft",
+    "decision": "Draft",
+    "organizational-memory": "Draft",
+    "lifecycle-crosswalk": "Draft / Non-Normative",
+    "promotion": "Draft / Non-Normative",
+    "authority-delegation": "Draft / Non-Normative",
+    "contradiction-records": "Draft / Non-Normative",
+    "ai-grounded-retrieval": "Draft / Non-Normative",
+    "artifact-identity-granularity": "Draft / Non-Normative",
+    "historical-bitemporal-querying": "Draft / Non-Normative"
+  },
+  "excludedFromPublicAPI": [
+    "Draft profiles",
+    "Non-Normative profiles",
+    "Experimental surfaces"
+  ],
+  "termDeclarations": "vocab/kee.ttl",
+  "termRegistry": "Section 18.3 of the published specification defines the term-registry contract; vocab/kee.ttl is its published declaration document.",
+  "nonCollapseRuleIdentifiers": {
+    "NC-01": "Section 7.1 rule 1",
+    "NC-02": "Section 7.1 rule 2",
+    "NC-03": "Section 7.1 rule 3",
+    "NC-04": "Section 7.1 rule 4",
+    "NC-05": "Section 7.1 rule 5",
+    "NC-06": "Section 7.1 rule 6",
+    "NC-07": "Section 7.1 rule 7",
+    "NC-08": "Section 7.1 rule 8",
+    "NC-09": "Section 7.1 rule 9",
+    "NC-10": "Section 7.1 rule 10",
+    "NC-11": "Section 7.1 rule 11",
+    "NC-12": "Section 7.1 rule 12",
+    "NC-13": "Section 7.1 rule 13",
+    "NC-14": "Section 7.1 rule 14",
+    "NC-15": "Section 7.1 rule 15",
+    "NC-16": "Section 7.1 rule 16",
+    "NC-17": "Section 7.1 rule 17"
+  },
+  "nonCollapseBehaviouralCoverage": {
+    "demonstrated": 15,
+    "total": 17,
+    "notDemonstrable": [
+      "NC-03",
+      "NC-06"
+    ],
+    "reason": "representational: accountability and trust are not represented as surfaces distinct from authority and confidence"
+  },
+  "conformanceDimensions": [
+    "structural",
+    "profile-semantic",
+    "procedural",
+    "governance/policy",
+    "interoperability"
+  ],
+  "conformanceDimensionMachineTokens": {
+    "structural": "structural",
+    "profile-semantic": "profile-semantic",
+    "procedural": "procedural",
+    "governance-policy": "governance/policy",
+    "interoperability": "interoperability"
+  },
+  "capabilityLevels": {
+    "Level 0": "Informational alignment",
+    "Level 1": "Artifact registry",
+    "Level 2": "Governed lifecycle",
+    "Level 3": "Temporal and provenance-aware governance",
+    "Level 4": "Epistemic governance"
+  },
+  "declarationStatusValues": [
+    "experimental",
+    "partial",
+    "conformant",
+    "extended"
+  ],
+  "profileLifecycleNamespaces": [
+    "https://w3id.org/kee/lifecycle/assertion#",
+    "https://w3id.org/kee/lifecycle/scientific-claim#",
+    "https://w3id.org/kee/lifecycle/organizational-memory#",
+    "https://w3id.org/kee/lifecycle/decision#",
+    "https://w3id.org/kee/lifecycle/software-engineering#",
+    "https://w3id.org/kee/lifecycle/governance-record#"
+  ],
+  "profileLifecycleNamespaceNote": "https://w3id.org/kee/lifecycle/governance-record# is the governance-record review-status scheme (Section 9.2): owned by the Governance Transition Profile (Accepted / Normative from 0.12.0) and adopted for kee:lifecycleState on kee:GovernanceTransitionRecord, kee:ContradictionRecord, kee:ContestedAuthorityClaim and kee:LifecycleCrosswalkMapping; not adopted for kee:AssertionMetadataRecord, whose slot carries the managed unit's lifecycle (Section 16.4). Added at 0.11.0; registration pending. The check reports at sh:Violation from 0.12.0.",
+  "localVocabularyNamespaces": {
+    "https://w3id.org/kee/vocab/contradiction-cause#": "open slot (kee:causeType); ten concepts from 0.14.0, adding Cause Pending and Cause Undetermined; Section 10",
+    "https://w3id.org/kee/vocab/assertion-unit-kind#": "open slot (kee:managedAssertionUnitKind); Section 10",
+    "https://w3id.org/kee/vocab/query-time-dimension#": "closed slot (kee:queryTimeDimension), two concepts; Sections 10, 14.2; added at 0.11.0; registration pending",
+    "https://w3id.org/kee/vocab/retrieval-eligibility#": "closed slot (kee:eligibilityCategory), seven concepts; Sections 10, 14.5; added at 0.11.0; registration pending",
+    "https://w3id.org/kee/vocab/decision-section-role#": "open slot (dcterms:type on a decision record's section), seven concepts; owned by the Decision Profile (Draft), outside the public normative API; Section 10; added at 0.14.0; no redirect rule requested"
+  },
+  "statusAwareToolingObligations": [
+    "report-profile-identity",
+    "report-profile-governance-status",
+    "report-shape-or-shape-contract-version",
+    "report-structural-result",
+    "report-normative-effect-for-evaluated-claim",
+    "report-untested-conformance-dimensions",
+    "make-claim-scoped-binding-explicit"
+  ],
+  "registeredLegacyCompatibilityWindow": {
+    "mode": "single-write canonical / dual-read registered legacy+canonical",
+    "newWrites": "canonical form only",
+    "legacyReads": "only where the migration registry explicitly records a compatibility policy",
+    "retirement": "requires a separately versioned decision and migration notice naming the legacy surface, last dual-read version, first rejecting version, and migration path or explicit absence of a safe automatic migration"
+  },
+  "interoperabilityObligations": [
+    "source-neutrality",
+    "consumer-neutrality",
+    "claim-scoped-binding",
+    "non-collapse"
+  ],
+  "promotionRequirements": [
+    "independent-interoperability-evidence"
+  ],
+  "candidateAdditions": [
+    "obligation-lineage-registry",
+    "JSON-profile-declaration-and-schema",
+    "EARL-PROV-SHACL-evidence-graph",
+    "RO-Crate-KEEpack-experiment",
+    "public-API-diff"
+  ],
+  "sharedContractCount": "NOT PUBLISHED. The question-(a) figure is carried as a band after the classification predicate failed blind replication, and must not be narrowed by drafting alone. No count is part of this API.",
+  "openItems": [
+    "shared-contract band not settled; no drafting-only narrowing authorized",
+    "NC-03 and NC-06 representationally non-demonstrable",
+    "KEEpack Experimental / Non-Normative pending independent producer/consumer evidence",
+    "whether the lifecycle slot of an Accepted / Normative profile will ever reject a value its reporting-only constraints report is undecided, for Assertion Metadata, Scientific Claim and Software Engineering; no rejecting version is named",
+    "the Governance Transition Profile is promoted on limited evidence: one producer offered by the project as independent, one narrow corpus, no negative case from outside the reference validator, and the non-RDF equivalence question still open; the evidence is not public (Section 19)",
+    "resolution results are those re-checked 2026-10-21 and verified 2026-10-12 (Section 18.7); none was re-checked for 0.14.0, 0.14.1, 0.14.2 or 0.14.3; the decision-section-role namespace and the 0.12.0, 0.14.0, 0.14.1, 0.14.2 and 0.14.3 version identifiers have no redirect rule; durable persistence of any resolving identifier is not established",
+    "the two contradiction-cause values and the EARL comparison pattern rest on one downstream consumer of the same steward; the decision-section-role scheme likewise"
+  ],
+  "status": "Public normative API snapshot of a cut baseline; whether it is released to the public is recorded in the changelog",
+  "publishedSurfaces": {
+    "specification": "docs/specs/KEE-Specification-v0.14.3.md",
+    "termDeclarations": "vocab/kee.ttl",
+    "shapeGraphs": "shacl/",
+    "conceptSchemes": "schemas/skos/",
+    "jsonSchemas": "schemas/json-schema/",
+    "jsonLdContext": "context/kee-context.jsonld",
+    "profileStatus": "docs/profiles/README.md",
+    "informativeAnnex": "docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md",
+    "entityAnnex": "docs/specs/KEE-Specification-v0.14.3-entity-annex.md",
+    "vocabularyAnnex": "docs/vocabulary.md"
+  },
+  "shapeContractVersion": "0.14.2",
+  "shapeGraphNote": "The published shape graphs are byte-identical to those the reference validator executes. A structural result from a Draft or Non-Normative shape has no normative effect.",
+  "conformanceBehaviourChanges": [
+    {
+      "specificationSection": "9.2",
+      "constraint": "kee:lifecycleState on a governance record is a concept of the governance-record review-status scheme",
+      "shape": "shacl/governance-record-review-status-constraints.ttl",
+      "composedWith": [
+        "shacl/governance-transition-profile.ttl",
+        "shacl/contradiction-records-profile.ttl",
+        "shacl/authority-delegation-profile.ttl",
+        "shacl/lifecycle-crosswalk-profile.ttl"
+      ],
+      "notComposedWith": "shacl/assertion-metadata-profile.ttl",
+      "severityBefore": "sh:Warning at 0.11.0, the last dual-read version",
+      "severityAfter": "sh:Violation",
+      "schedule": {
+        "lastDualReadVersion": "0.11.0",
+        "firstRejectingVersion": "0.12.0",
+        "severityFromFirstRejectingVersion": "sh:Violation",
+        "firstPublicRejectingRelease": "0.14.3",
+        "note": "0.12.0, the first rejecting version on the published schedule, was cut and not released, and so were 0.14.0, 0.14.1 and 0.14.2, so 0.14.3 is the first public release that rejects"
+      },
+      "owningProfile": "Governance Transition (owner); Contradiction Records, Authority and Delegation, Lifecycle Crosswalk (adopting)",
+      "owningProfileStatus": "Governance Transition: Accepted / Normative (cut at 0.12.0, first released at 0.14.3); the other three: Draft / Non-Normative",
+      "excludedFromPublicAPI": false,
+      "excludedFromPublicAPIByProfile": {
+        "governance-transition": false,
+        "contradiction-records": true,
+        "authority-delegation": true,
+        "lifecycle-crosswalk": true
+      },
+      "publicAPIEntry": "Excluded under 0.11.0 for all four profiles. The Governance Transition Profile enters the public normative API in this release with the closed scheme already in force, so no data that conformed to the public API under 0.11.0 stops conforming; the other three owning profiles stay excluded.",
+      "classification": "MINOR-compatible: three owning profiles are excluded from the public normative API, and the fourth enters it in this release with the scheme closed",
+      "negativeCase": {
+        "conformedUnder": "0.10.0",
+        "conformsUnder": "0.11.0, reported at sh:Warning",
+        "doesNotConformUnder": "0.14.3, the first public release that rejects (0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut and not released)",
+        "case": "a record of one of the four classes whose kee:lifecycleState is a generic https://w3id.org/kee/lifecycle# value rather than Proposed, Accepted, Rejected, Withdrawn or Superseded"
+      },
+      "migrationObligation": "Implementations claiming any of the four profiles write the review status of a governance record from the governance-record review-status scheme; a generic value was reported at 0.11.0 and is rejected from this release. No generic value maps to a scheme concept.",
+      "firstCutIn": "0.12.0"
+    },
+    {
+      "specificationSection": "19",
+      "constraint": "the Governance Transition Profile is promoted from Draft / Non-Normative to Accepted / Normative",
+      "shape": "shacl/governance-transition-profile.ttl",
+      "severityBefore": "not applicable: a status change, no shape changed",
+      "severityAfter": "not applicable: the shape graph is unchanged and its severities are the profile contract",
+      "schedule": null,
+      "owningProfile": "Governance Transition",
+      "owningProfileStatus": "Accepted / Normative",
+      "excludedFromPublicAPI": false,
+      "evidence": "evidence offered by the project under Section 15.7, second clause: one implementation whose evidence records show that it imports, executes and copies none of the KEE reference implementation's code; limits stated in Section 19 and Annex A, Section A.10, item 8",
+      "rejects": "nothing: the profile binds only an implementation that claims it, and no data conformed to it as an Accepted / Normative profile under 0.11.0",
+      "classification": "MINOR: an addition to the public normative API (a profile entering it); no data that conformed under 0.11.0 stops conforming",
+      "negativeCase": {
+        "conformedUnder": "0.11.0",
+        "doesNotConformUnder": "not applicable",
+        "case": "none: the promotion adds a profile claimants may bind to and rejects nothing"
+      },
+      "migrationObligation": "None for an implementation that does not claim the profile. A claimant of the profile meets its shape graph and the review-status scheme as Section 15.6 states.",
+      "firstCutIn": "0.12.0"
+    },
+    {
+      "specificationSection": "16.4",
+      "constraint": "kee:lifecycleState on an Assertion Metadata, Scientific Claim or Software Engineering record is reported at sh:Warning when it is an IRI inside the profile's own lifecycle namespace that the scheme does not define, or an IRI outside the KEE lifecycle namespaces",
+      "shape": [
+        "shacl/assertion-metadata-profile.ttl",
+        "shacl/scientific-claim-profile.ttl",
+        "shacl/software-engineering-profile.ttl"
+      ],
+      "severityBefore": "none in the published 0.11.0 shape graphs",
+      "severityAfter": "sh:Warning",
+      "schedule": null,
+      "rejection": "not scheduled: whether and when either constraint rejects is a separately versioned decision with its own migration notice (Section 17.3), not yet taken",
+      "owningProfile": "Assertion Metadata; Scientific Claim; Software Engineering",
+      "owningProfileStatus": "Accepted / Normative",
+      "excludedFromPublicAPI": false,
+      "classification": "MINOR-compatible because the shapes report and reject nothing: no conformance outcome changes and the profiles' public contracts are unchanged",
+      "negativeCase": {
+        "conformedUnder": "0.11.0",
+        "conformsUnder": "0.14.3, reported at sh:Warning",
+        "doesNotConformUnder": "not scheduled",
+        "case": "a record whose kee:lifecycleState is an IRI in the profile's own lifecycle namespace that its scheme does not define, or an IRI outside the KEE lifecycle namespaces"
+      },
+      "migrationObligation": "None at this release: a reported value is reported, not rejected.",
+      "firstCutIn": "0.12.0"
+    },
+    {
+      "specificationSection": "8.1",
+      "constraint": "a present registered-legacy kee:profileConformance on a contradiction record is reported",
+      "shape": "shacl/contradiction-records-profile.ttl",
+      "severityBefore": "not reported at 0.11.0",
+      "severityAfter": "sh:Warning",
+      "schedule": null,
+      "owningProfile": "Contradiction Records",
+      "owningProfileStatus": "Draft / Non-Normative",
+      "excludedFromPublicAPI": true,
+      "rejects": "nothing: a warning only",
+      "negativeCase": {
+        "case": "a contradiction record declaring only kee:profileConformance conformed without this warning",
+        "conformedUnder": "0.11.0",
+        "doesNotConformUnder": "not applicable: it still conforms, with a warning"
+      },
+      "classification": "MINOR-compatible: a warning only, in a profile excluded from the public normative API",
+      "firstCutIn": "0.14.0"
+    },
+    {
+      "specificationSection": "10",
+      "constraint": "the Decision shape's context and rationale presence checks are each met by the legacy annotation or its standard carriers: a dcterms:description literal or a dcterms:hasPart section typed deo:Background or deo:ProblemStatement (context); a dcterms:hasPart section whose dcterms:type is the decision-section-role concept Rationale or Consequences (rationale); the qualifying section must be an IRI, and a dcterms:hasPart value of another kind neither meets nor fails either check",
+      "shape": "shacl/decision-profile.ttl",
+      "severityBefore": "sh:Warning, met only by skos:scopeNote and skos:changeNote at 0.11.0",
+      "severityAfter": "sh:Warning",
+      "schedule": null,
+      "owningProfile": "Decision",
+      "owningProfileStatus": "Draft",
+      "excludedFromPublicAPI": true,
+      "rejects": "nothing: the change only removes warnings",
+      "negativeCase": {
+        "case": "none: no result is added; a section with no role meets neither check, as at 0.11.0; from 0.14.2 a literal part beside a qualifying section no longer turns the check into a warning",
+        "conformedUnder": "0.11.0",
+        "doesNotConformUnder": "not applicable"
+      },
+      "classification": "MINOR-compatible: removes warnings only, in a profile excluded from the public normative API",
+      "firstCutIn": "0.14.0",
+      "correctedIn": "0.14.2"
+    }
+  ],
+  "entityAnnexNote": "Annex B carries the Entity Framework Specification: the framework contract for the Entity responsibility boundary, called Eidos (the Eidos Framework Specification) before 0.14.1. 0.14.1 renamed it, stated that where a class is needed KEE uses W3C PROV's prov:Entity and prov:Agent as PROV-O defines them, and edited it for publication within KEE; 0.14.2 scopes that statement to KEE's RDF representation, where it adds no requirement, writes the Entity boundary where the word could be read as a class and states its relation to prov:Entity, and reads EFS-041 with PROV association and attribution; its requirement identifiers EFS-001 to EFS-064 and section numbers are kept, and those that governed its separate publication and versioning do not apply within KEE. It is Informative: it creates no obligation on an implementation and is outside the public normative API."
+}

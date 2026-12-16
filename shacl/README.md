@@ -24,7 +24,9 @@ Every `conforms` value the reference validator publishes (its conformance report
 
 ### Staged constraints
 
-A constraint whose breach will be non-conformance from a named later version is shaped at `sh:Warning` until that version, so that data conforming today is reported before it is rejected. One such constraint is in force: the governance-record review-status membership check (`governance-record-review-status-constraints.ttl`, composed as the next section states) reports at `sh:Warning` in v0.11.0 and at `sh:Violation` from v0.12.0. The membership checks that close a new-write record's `kee:queryTimeDimension` (`historical-bitemporal-querying-profile.ttl`) and `kee:eligibilityCategory` (`ai-grounded-retrieval-profile.ttl`) to their concept schemes were staged the same way, at `sh:Warning` at the v0.10.0 baseline, and report at `sh:Violation` from v0.11.0. The registered-legacy branch of each (a record declaring only `kee:profileConformance`) stays at `sh:Warning` for as long as that carrier is readable. Each shape's message states its own schedule.
+A constraint whose breach will be non-conformance from a named later version is shaped at `sh:Warning` until that version, so that data conforming today is reported before it is rejected. No such constraint is staged at v0.12.0. The last one, the governance-record review-status membership check (`governance-record-review-status-constraints.ttl`, composed as the next section states), reported at `sh:Warning` in v0.11.0 and reports at `sh:Violation` from v0.12.0. The membership checks that close a new-write record's `kee:queryTimeDimension` (`historical-bitemporal-querying-profile.ttl`) and `kee:eligibilityCategory` (`ai-grounded-retrieval-profile.ttl`) to their concept schemes were staged the same way, at `sh:Warning` at the v0.10.0 baseline, and report at `sh:Violation` from v0.11.0. The registered-legacy branch of each (a record declaring only `kee:profileConformance`) stays at `sh:Warning` for as long as that carrier is readable. Each shape's message states its own schedule.
+
+A constraint on an Accepted / Normative profile can also be shaped at `sh:Warning` with no rejecting version scheduled at all, because a rejection there would be an incompatible change to the public normative API needing its own decision and migration notice (Section 17.3). Four such guards are in force on `kee:lifecycleState`: the lifecycle-axis guard on `kee:AssertionMetadataRecord` in `lifecycle-status-constraints.ttl`, and the lifecycle membership guards in `scientific-claim-profile.ttl`, `software-engineering-profile.ttl` and `assertion-metadata-profile.ttl`, each of which reports, by two constraints with their own messages, an IRI inside the profile's lifecycle namespace that the scheme does not define and an IRI outside both that namespace and the generic `lifecycle#` namespace. Each constraint states its own `sh:severity`; their messages name no version, and a release control pins each at `sh:Warning` until a superseding decision record says otherwise.
 
 ### With pyshacl
 
@@ -66,7 +68,8 @@ The reference validator's conformance runner composes these automatically when i
 pyshacl takes one shapes file, so compose by concatenation (Turtle permits a prefix to be declared more than once) or by parsing both files into one graph:
 
 ```bash
-cat shacl/promotion-profile.ttl shacl/governance-transition-profile.ttl > promotion-composed.ttl
+cat shacl/promotion-profile.ttl shacl/governance-transition-profile.ttl \
+    shacl/governance-record-review-status-constraints.ttl > promotion-composed.ttl
 pyshacl -s promotion-composed.ttl examples/promotion.ttl -w --allow-infos
 ```
 

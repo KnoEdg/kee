@@ -25,7 +25,7 @@ confidence:ConfidenceInterpretationScheme
   a skos:ConceptScheme ;
   skos:prefLabel "KEE Confidence Interpretation Scheme"@en ;
   dcterms:identifier "kee-confidence-interpretation-v0.9.2" ;
-  dcterms:publisher "KEE (KnoEdg + Eidos)" ;
+  dcterms:publisher "KEE (Knowledge, Epistemics & Entities)" ;
   dcterms:description "Canonical scheme for the confidence-interpretation sentinel. Owner: KEE core, Section 11. Status: informative; it creates no normative effect and no profile is required to use it. Open: a profile MAY use its own vocabulary IRI instead, and Section 11 expects it to. Versioning: additions require a governed decision; this scheme holds no confidence level, scale, score, or ranking and is not an extension point for one. External mappings: none asserted — profiles are directed to ECO, SEPIO, GRADE, or a declared domain vocabulary (Section 11)."@en ;
   dcterms:conformsTo <https://www.w3.org/TR/skos-reference/> ;
   skos:hasTopConcept confidence:ProfileDefined .

@@ -36,17 +36,17 @@
 #   18 legacy, dual-read
 #   1 retire candidate
 #
-# Section references are to docs/specs/KEE-Specification-v0.11.0.md.
+# Section references are to docs/specs/KEE-Specification-v0.14.3.md.
 
 <https://w3id.org/kee>
     a owl:Ontology ;
     rdfs:label "KEE term declarations"@en ;
     dcterms:title "KEE term declarations"@en ;
-    dcterms:description "Declarations for the KEE-owned classes, properties, and registered-legacy controlled values retained by the KEE v0.11.0 baseline. This document declares and defines terms; it is not a foundational ontology, and it introduces no semantics beyond the specification and the term registry it is generated from."@en ;
+    dcterms:description "Declarations for the KEE-owned classes, properties, and registered-legacy controlled values retained by the KEE v0.14.3 baseline. This document declares and defines terms; it is not a foundational ontology, and it introduces no semantics beyond the specification and the term registry it is generated from."@en ;
     dcterms:conformsTo <https://www.w3.org/TR/rdf-schema/> ;
-    dcterms:isReferencedBy "docs/specs/KEE-Specification-v0.11.0.md" ;
-    owl:versionIRI <https://w3id.org/kee/v0.11.0> ;
-    owl:versionInfo "v0.11.0"@en ;
+    dcterms:isReferencedBy "docs/specs/KEE-Specification-v0.14.3.md" ;
+    owl:versionIRI <https://w3id.org/kee/v0.14.3> ;
+    owl:versionInfo "v0.14.3"@en ;
     rdfs:comment "The canonical namespaces are registered persistent identifiers. The base identifier and the specific namespaces Section 18.7 confirms resolve; that section also names which do not yet. The unversioned identifier serves the current published baseline, and the version IRI above names the release this document is. Resolution is verified for the confirmed identifiers; durable persistence is not thereby established, so a consumer whose correctness depends on these definitions should also be able to read this file from the repository."@en .
 
 kee:Assertion
@@ -125,7 +125,7 @@ kee:GovernanceTransitionRecord
     skos:definition "Represent a governed state-changing act as a provenance-bearing record identifying the governed artifact, prior and resulting state, the controlling vocabulary, and the authority basis."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -277,7 +277,7 @@ kee:authorityEvidence
     skos:definition "A transition record should link to the delegation evidence, policy, charter, rule, workflow record, or governance basis cited for the transition."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -479,7 +479,7 @@ kee:governedArtifact
     skos:definition "A transition record must identify the governed artifact or managed assertion unit whose lifecycle/status changed."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -540,7 +540,7 @@ kee:lifecycleStatusVocabulary
     skos:definition "A transition record must identify the profile, source system, controlled vocabulary, or crosswalk context used to interpret the previous and new lifecycle/status terms."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -611,7 +611,7 @@ kee:newLifecycleState
     skos:definition "A transition record must identify the resulting lifecycle/status term."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -621,7 +621,7 @@ kee:previousLifecycleState
     skos:definition "A transition record should identify the prior lifecycle/status term when one exists; an initial-assignment transition (e.g. first creation) has none."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 
@@ -733,7 +733,7 @@ kee:roleOrCapacity
     skos:definition "Role or capacity is optional and does not define a universal role vocabulary (this profile's own Non-Goals); implementations may use a profile-defined term."@en ;
     rdfs:isDefinedBy <https://w3id.org/kee> ;
     skos:editorialNote "Standing: carried; not admitted under the term-admission test"@en ;
-    skos:scopeNote "Governance Transition Profile (Draft / Non-Normative); core is owner of record (§6.4). Draft-profile surface; no normative effect from existence or structural validation (§0, §15.6)"@en ;
+    skos:scopeNote "Governance Transition Profile (Accepted / Normative); owner of record for an implementation that claims it (§6.4). Accepted / Normative profile surface"@en ;
     skos:note "External relationship: Composes prov:Activity, prov:qualifiedAssociation, prov:hadRole; no equivalence asserted."@en ;
     skos:historyNote "Migration: Retained; no migration. Wrapper optionality is governed by §8.4."@en .
 

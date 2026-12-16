@@ -1,0 +1,61 @@
+@prefix ex: <https://example.org/kee/test/> .
+@prefix kee: <https://w3id.org/kee#> .
+@prefix profile: <https://w3id.org/kee/profile#> .
+@prefix artifact: <https://w3id.org/kee/artifact#> .
+@prefix selife: <https://w3id.org/kee/lifecycle/software-engineering#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Tolerated-warning fixture for shacl/software-engineering-profile.ttl.
+# Expected result: conforms, and only because of the severity policy.
+#
+# The artifact is in canonical new-write form except for its kee:lifecycleState,
+# which is an IRI in the Software Engineering lifecycle namespace that the
+# scheme does not define: `selife:Invented`
+# (schemas/skos/software-engineering-lifecycle.ttl has Draft, Proposed, Active,
+# Implemented, Verified, UnderReview, Deprecated, Superseded, Retired and
+# Archived). Nothing else mints in that namespace, so the value is an error by
+# construction. The profile shape's membership guard reports it at
+# sh:Warning, so `sh:conforms` is true under the severity policy described in
+# shacl/README.md and false without it. The profile is Accepted / Normative:
+# the guard rejects nothing, and no rejecting version is scheduled.
+
+ex:software-engineering-invented-001
+    a kee:SoftwareEngineeringArtifact ;
+    rdfs:label "Software engineering fixture with an invented lifecycle state"@en ;
+    skos:definition "This software engineering fixture includes all required Software Engineering Profile properties and writes a lifecycle IRI the scheme does not define."@en ;
+
+    dcterms:type artifact:ArchitectureDecisionRecord ;
+    kee:lifecycleState selife:Invented ;
+    dcterms:conformsTo profile:SoftwareEngineeringProfile ;
+    kee:scope ex:scope-test ;
+    kee:context ex:context-test ;
+
+    prov:wasAttributedTo ex:agent-test ;
+    prov:generatedAtTime "2026-10-13T11:00:00Z"^^xsd:dateTime ;
+
+    dcterms:source ex:source-test ;
+    dcterms:relation ex:system-test .
+
+ex:agent-test
+    a prov:Agent ;
+    rdfs:label "Test agent"@en .
+
+ex:scope-test
+    a skos:Concept ;
+    skos:prefLabel "Test scope"@en .
+
+ex:context-test
+    a skos:Concept ;
+    skos:prefLabel "Test context"@en .
+
+ex:source-test
+    a prov:Entity ;
+    rdfs:label "Test source"@en .
+
+ex:system-test
+    a prov:Entity ;
+    rdfs:label "Test system"@en .

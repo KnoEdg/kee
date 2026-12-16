@@ -20,7 +20,7 @@
 # kee:lifecycleState is written in the profile-specific alife: scheme
 # (https://w3id.org/kee/lifecycle/assertion#), not the generic
 # https://w3id.org/kee/lifecycle# namespace, which is compatibility-only where
-# a profile scheme owns the state (v0.11.0 Section 9.2).
+# a profile scheme owns the state (v0.14.3 Section 9.2).
 # Run `kee normalize --rewrite-safe examples/<file>` to see the safe carrier
 # rewrites and the remaining unsafe legacy surfaces.
 # Version: 0.1.0
@@ -54,7 +54,7 @@ ex:assertion-001
     prov:wasGeneratedBy ex:activity-capture-assertion-001 ;
     prov:generatedAtTime "2026-06-25T20:20:00Z"^^xsd:dateTime ;
 
-    dcterms:source ex:source-kee-specification-v0-11-0 .
+    dcterms:source ex:source-kee-specification .
 
 ex:activity-capture-assertion-001
     a prov:Activity ;
@@ -80,7 +80,7 @@ ex:context-specification-dogfooding
     skos:prefLabel "Specification dogfooding context"@en ;
     skos:definition "Context for validating KEE specification artifacts against the repository-first workflow."@en .
 
-ex:source-kee-specification-v0-11-0
+ex:source-kee-specification
     a prov:Entity ;
-    rdfs:label "KEE Specification v0.11.0"@en ;
-    dcterms:identifier "docs/specs/KEE-Specification-v0.11.0.md" .
+    rdfs:label "KEE Specification v0.14.3"@en ;
+    dcterms:identifier "docs/specs/KEE-Specification-v0.14.3.md" .

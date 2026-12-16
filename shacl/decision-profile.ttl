@@ -10,6 +10,8 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix deo: <http://purl.org/spar/deo/>.
+@prefix dsr: <https://w3id.org/kee/vocab/decision-section-role#>.
 
 # KEE Decision Profile SHACL Shapes
 # Status: Draft / Non-Normative
@@ -21,12 +23,14 @@
 # - legacy kee:artifactType and kee:profileConformance remain dual-read inputs
 # during the registered legacy compatibility window.
 #
-# This file remains a structural Draft-profile shape. This shape preserves the
-# existing legacy SKOS annotation checks so old fixtures remain readable, but
-# no longer describes skos:scopeNote or skos:changeNote as exact ADR context,
-# rationale, or consequences semantics. New implementations may preserve native
-# ADR fields or link structured section resources through standard metadata/
-# container relations such as dcterms:hasPart.
+# This file remains a structural Draft-profile shape. It keeps the legacy SKOS
+# annotations readable and checks their datatype, so old fixtures remain
+# readable, but no longer describes skos:scopeNote or skos:changeNote as exact
+# ADR context, rationale, or consequences semantics. New implementations may
+# preserve native ADR fields or link structured section resources through
+# standard metadata/container relations such as dcterms:hasPart. A decision that
+# does so meets the two minimum-cardinality checks at the end of this file
+# without the legacy annotations.
 #
 # The shape follows ADR-style decision practice while composing prior art:
 # - PROV-O for provenance and revision lineage
@@ -92,20 +96,18 @@ kee:DecisionProfileShape
         sh:path skos:scopeNote;
         sh:name "legacy prose context annotation"@en;
         sh:description "Legacy Decision fixtures use skos:scopeNote for prose context. This shape accepts that annotation for compatibility but does not claim that SKOS scope-note semantics are identical to the ADR context field."@en;
-        sh:minCount 1;
         sh:datatype rdf:langString;
         sh:severity sh:Warning;
-        sh:message "Legacy Decision fixtures should include at least one skos:scopeNote language-tagged string; new mappings may preserve explicit/native context fields instead."@en;
+        sh:message "If present, skos:scopeNote should be a language-tagged string."@en;
     ];
 
     sh:property [
         sh:path skos:changeNote;
         sh:name "legacy rationale or consequences annotation"@en;
         sh:description "Legacy Decision fixtures use skos:changeNote for rationale/consequences prose. This shape accepts it for compatibility but does not treat that generic annotation as exact ADR rationale or consequences semantics."@en;
-        sh:minCount 1;
         sh:datatype rdf:langString;
         sh:severity sh:Warning;
-        sh:message "Legacy Decision fixtures should include at least one skos:changeNote language-tagged string; new mappings should preserve explicit/native ADR fields when available."@en;
+        sh:message "If present, skos:changeNote should be a language-tagged string."@en;
     ];
 
     sh:property [
@@ -200,3 +202,45 @@ kee:DecisionProfileShape
         sh:severity sh:Info;
         sh:message "If present, prov:wasRevisionOf should be an IRI identifying the revised decision."@en;
     ].
+
+# Minimum-cardinality checks (sh:minCount 1) for the two legacy annotation
+# roles, each satisfied by the legacy SKOS annotation or by one of the DCMI
+# alternatives the property shapes above name: dcterms:description (context or
+# summary) or dcterms:hasPart (structured ADR sections). Each alternative also
+# checks its node kind, so a malformed value does not satisfy the check: the
+# description must be a literal, and the qualifying section an IRI. Other
+# dcterms:hasPart values are not constrained here, so a decision with one
+# qualifying section and a part of another kind still meets the check. Each
+# is a node shape of its own so that it reports at sh:Warning, the severity of
+# the legacy checks it replaces: an sh:or on DecisionProfileShape would report
+# at that shape's severity, which is the default, sh:Violation.
+
+kee:DecisionContextShape
+    a sh:NodeShape;
+    rdfs:label "KEE Decision context or summary"@en;
+    sh:targetClass kee:Decision;
+    sh:severity sh:Warning;
+    sh:or (
+        [ sh:path skos:scopeNote; sh:minCount 1 ]
+        [ sh:path dcterms:description; sh:minCount 1; sh:nodeKind sh:Literal ]
+        [ sh:path dcterms:hasPart; sh:minCount 1;
+          sh:qualifiedValueShape [ sh:nodeKind sh:IRI;
+              sh:or ( [ sh:class deo:Background ] [ sh:class deo:ProblemStatement ] ) ];
+          sh:qualifiedMinCount 1 ]
+    );
+    sh:message "A decision should have a dcterms:description literal or a section IRI, linked with dcterms:hasPart, typed deo:Background or deo:ProblemStatement; a legacy skos:scopeNote annotation is also accepted."@en.
+
+kee:DecisionRationaleShape
+    a sh:NodeShape;
+    rdfs:label "KEE Decision rationale or consequences"@en;
+    sh:targetClass kee:Decision;
+    sh:severity sh:Warning;
+    sh:or (
+        [ sh:path skos:changeNote; sh:minCount 1 ]
+        [ sh:path dcterms:hasPart; sh:minCount 1;
+          sh:qualifiedValueShape [ sh:nodeKind sh:IRI; sh:or (
+              [ sh:path dcterms:type; sh:hasValue dsr:Rationale ]
+              [ sh:path dcterms:type; sh:hasValue dsr:Consequences ] ) ];
+          sh:qualifiedMinCount 1 ]
+    );
+    sh:message "A decision should have a section IRI, linked with dcterms:hasPart, whose dcterms:type is dsr:Rationale or dsr:Consequences; a legacy skos:changeNote annotation is also accepted."@en.

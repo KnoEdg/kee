@@ -1,0 +1,53 @@
+@prefix ex: <https://example.org/kee/test/> .
+@prefix kee: <https://w3id.org/kee#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix profile: <https://w3id.org/kee/profile#> .
+@prefix lifecycle: <https://w3id.org/kee/lifecycle#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Expected-negative fixture for shacl/promotion-profile.ttl composed with
+# shacl/governance-transition-profile.ttl and
+# shacl/governance-record-review-status-constraints.ttl (shacl/README.md,
+# Section 2). Expected result: does not conform (a sh:Violation on the review
+# status).
+#
+# Compatibility note (specification Section 17): this fixture exercises a
+# registered legacy-readable surface on purpose. The record is typed as
+# kee:PromotionRecord and its parent kee:GovernanceTransitionRecord, and
+# writes the generic https://w3id.org/kee/lifecycle# value Supported as its
+# review status, which the review-status constraints reject (Sections 9.2
+# and 15.6). A composition that loads the promotion and
+# governance transition shapes but not the review-status constraints conforms
+# on this file, which is the gap this fixture guards. Everything else the
+# record carries is canonical new-write form.
+
+ex:promotion-generic-review-status-001
+    a kee:PromotionRecord, kee:GovernanceTransitionRecord ;
+    rdfs:label "Promotion record fixture with a generic review status"@en ;
+    kee:governedArtifact ex:governed-artifact-test ;
+    kee:newLifecycleState ex:new-status-test ;
+    kee:lifecycleStatusVocabulary ex:status-vocab-test ;
+    kee:lifecycleState lifecycle:Supported ;
+    dcterms:conformsTo profile:PromotionProfile ;
+    kee:authorityEvidence ex:authority-evidence-test ;
+    kee:sourceScope ex:scope-source-test ;
+    kee:scope ex:scope-target-test ;
+    prov:wasGeneratedBy ex:promotion-activity-test ;
+    prov:wasAttributedTo ex:agent-test ;
+    prov:generatedAtTime "2026-12-15T12:00:00Z"^^xsd:dateTime .
+
+ex:scope-source-test
+    a skos:Concept ;
+    skos:prefLabel "Test source scope"@en ;
+    skos:broader ex:scope-target-test .
+
+ex:scope-target-test a skos:Concept ; skos:prefLabel "Test target scope"@en .
+ex:governed-artifact-test a prov:Entity ; rdfs:label "Test governed artifact"@en .
+ex:new-status-test a skos:Concept ; skos:prefLabel "Test new status"@en .
+ex:status-vocab-test a skos:ConceptScheme ; rdfs:label "Test status vocabulary"@en .
+ex:promotion-activity-test a prov:Activity ; rdfs:label "Test promotion activity"@en .
+ex:agent-test a prov:Agent ; rdfs:label "Test agent"@en .
+ex:authority-evidence-test a prov:Entity ; rdfs:label "Test authority evidence"@en .

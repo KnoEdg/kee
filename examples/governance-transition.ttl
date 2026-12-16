@@ -9,14 +9,14 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # KEE Governance Transition Profile Example
-# Status: Draft / Non-Normative profile example (specification Section 19); legacy-readable compatibility example
+# Status: Accepted / Normative profile example (specification Section 19); legacy-readable compatibility example
 #
 # Compatibility note (registered legacy compatibility window, specification Section 17): this example intentionally
 # exercises registered legacy-readable surfaces (for example kee:profileConformance,
 # kee:artifactType, or the generic https://w3id.org/kee/lifecycle# namespace). It is
 # compatibility evidence, not canonical new-write guidance. Canonical new writes
 # use dcterms:conformsTo, dcterms:type, and the profile-specific lifecycle
-# namespaces named in docs/specs/KEE-Specification-v0.11.0.md Sections 8-9.
+# namespaces named in docs/specs/KEE-Specification-v0.14.3.md Sections 8-9.
 # Run `kee normalize --rewrite-safe examples/<file>` to see the safe carrier
 # rewrites and the remaining unsafe legacy surfaces.
 # Version: 0.1.0

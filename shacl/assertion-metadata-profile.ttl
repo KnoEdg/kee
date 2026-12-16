@@ -1,5 +1,6 @@
 @prefix kee: <https://w3id.org/kee#>.
 @prefix unit: <https://w3id.org/kee/vocab/assertion-unit-kind#>.
+@prefix alife: <https://w3id.org/kee/lifecycle/assertion#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix dcterms: <http://purl.org/dc/terms/>.
@@ -52,6 +53,51 @@ kee:AssertionMetadataProfileShape
         sh:maxCount 1;
         sh:nodeKind sh:IRI;
         sh:message "An assertion metadata record must have exactly one kee:lifecycleState IRI."@en;
+    ];
+
+    # Lifecycle membership guards. The slot above requires an IRI and checks
+    # no membership, so an invented IRI in the default namespace would pass
+    # silently. The slot denotes the lifecycle of the managed assertion unit,
+    # drawn from the scheme of the profile governing that unit,
+    # https://w3id.org/kee/lifecycle/assertion# when no other profile does
+    # (Section 16.4). The two constraints below report, each at its own
+    # sh:severity sh:Warning (SHACL inherits none), the two cases a reader of
+    # a conformance report needs to tell apart: an IRI inside the default
+    # namespace that is not a concept of the Assertion lifecycle scheme, which
+    # nothing else mints and so is an error by construction; and an IRI in
+    # any other namespace, which is the lifecycle scheme of another profile
+    # governing the unit, or a profile-governed extension (Section 9.2),
+    # reported so a conformance claim can say which. The generic
+    # https://w3id.org/kee/lifecycle# namespace and the four kee# pseudo-terms
+    # are tolerated by the second constraint because the composed
+    # kee:AssertionMetadataLifecycleAxisShape (lifecycle-status-constraints.ttl)
+    # already reports each of them at sh:Warning: one value is reported once,
+    # for one cause. The profile is Accepted / Normative: neither constraint
+    # rejects anything, and no rejecting version is scheduled; a release
+    # control pins both at sh:Warning.
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is a concept of the Assertion lifecycle scheme"@en;
+        sh:description "An IRI in the default namespace https://w3id.org/kee/lifecycle/assertion# is one of the seven concepts of schemas/skos/assertion-lifecycle.ttl. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:not [ sh:pattern "^https://w3id\\.org/kee/lifecycle/assertion#" ] ]
+            [ sh:in ( alife:Proposed alife:Normal alife:Deprecated alife:Superseded alife:Rejected alife:Withdrawn alife:Archived ) ]
+        );
+        sh:message "kee:lifecycleState is an IRI in the Assertion lifecycle namespace https://w3id.org/kee/lifecycle/assertion# that is not a concept of the Assertion lifecycle scheme (Proposed, Normal, Deprecated, Superseded, Rejected, Withdrawn, Archived; Section 9.3). Nothing else mints in that namespace, so the value is an error by construction. Reported at sh:Warning at this baseline; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
+    ];
+
+    sh:property [
+        sh:path kee:lifecycleState;
+        sh:name "lifecycle state is in a KEE lifecycle namespace"@en;
+        sh:description "A value outside both the default namespace https://w3id.org/kee/lifecycle/assertion# and the compatibility-only generic namespace https://w3id.org/kee/lifecycle# is the lifecycle scheme of another profile governing the managed unit, or a profile-governed extension (Sections 9.2, 16.4), reported so that a conformance claim can say which. The four kee# pseudo-terms are left to the composed lifecycle-axis guard. Reporting-only; no rejecting version is scheduled."@en;
+        sh:severity sh:Warning;
+        sh:or (
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle/assertion#" ]
+            [ sh:pattern "^https://w3id\\.org/kee/lifecycle#" ]
+            [ sh:in ( kee:ChallengedAssertion kee:SupersededAssertion kee:PreferredAssertion kee:QualifiedAssertion ) ]
+        );
+        sh:message "kee:lifecycleState is an IRI outside the Assertion lifecycle namespace https://w3id.org/kee/lifecycle/assertion# and outside the compatibility-only generic namespace https://w3id.org/kee/lifecycle#: the lifecycle scheme of another profile governing the managed assertion unit (Section 16.4), or a profile-governed extension of the lifecycle dimension whose meaning the governing profile or declared lifecycle vocabulary must state (Section 9.2). Reported at sh:Warning at this baseline so that a conformance claim can say which; whether and when this profile rejects the value is a separately versioned decision with its own migration notice (Section 17.3), not yet taken."@en;
     ];
 
     sh:property [

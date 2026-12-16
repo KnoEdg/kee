@@ -1,0 +1,56 @@
+@prefix dsr: <https://w3id.org/kee/vocab/decision-section-role#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+dsr:DecisionSectionRoleScheme
+  a skos:ConceptScheme ;
+  skos:prefLabel "KEE Decision Section Role Scheme" ;
+  dcterms:identifier "kee-decision-section-role-v0.14.0" ;
+  dcterms:description "Governed open local vocabulary of the roles a section of a decision record plays that no document-component vocabulary defines, used with dcterms:type on a section linked by dcterms:hasPart. Owned by the Decision Profile (Draft / Non-Normative). DEO's and DoCO's classes stay on rdf:type for the roles they define. Not a closed conformance enumeration." .
+
+dsr:Decision a skos:Concept ;
+  skos:prefLabel "Decision" ;
+  skos:definition "A section that states the choice the record makes." ;
+  skos:note "Sources of the label: Nygard's Decision heading; ISO/IEC/IEEE 42010:2011 template, \"statement of the decision\"; Kruchten's \"Epitome (or the Decision itself)\"." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:Rationale a skos:Concept ;
+  skos:prefLabel "Rationale" ;
+  skos:definition "A section that gives the reasons for the choice." ;
+  skos:note "Sources of the label: ISO/IEC/IEEE 42010:2011 template, \"rationale linked to the decision\"; Kruchten's Rationale attribute; DRF rationale." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:Consequences a skos:Concept ;
+  skos:prefLabel "Consequences" ;
+  skos:definition "A section that states what follows from the choice." ;
+  skos:note "Sources of the label: Nygard's and MADR's Consequences; YADR and JSON-ADR consequences." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:AlternativesConsidered a skos:Concept ;
+  skos:prefLabel "Alternatives Considered" ;
+  skos:altLabel "Considered Options" ;
+  skos:definition "A section that names options weighed and not chosen, with why each was not chosen." ;
+  skos:note "Sources of the label: the KEE ADR template; ISO/IEC/IEEE 42010:2011 template, \"considered alternatives\"; MADR's \"Considered Options\"." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:ReviewTriggers a skos:Concept ;
+  skos:prefLabel "Review Triggers" ;
+  skos:definition "A section that states the conditions under which the choice is to be reconsidered." ;
+  skos:note "Source of the label: the KEE ADR template. MADR's general \"More Information\" heading may hold such conditions; no source read has a heading or key for them for a decision as a whole: DRF's conditions_for_reconsideration is per rejected alternative." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:Supersedes a skos:Concept ;
+  skos:prefLabel "Supersedes" ;
+  skos:definition "A section that names the records this record replaces, in whole or in part." ;
+  skos:note "Sources of the label: the KEE ADR template; JSON-ADR's supersedes (adr-tools writes \"Supercedes\")." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+dsr:SupersededBy a skos:Concept ;
+  skos:prefLabel "Superseded By" ;
+  skos:definition "A section that names the records that replace this record, in whole or in part." ;
+  skos:note "Sources of the label: the KEE ADR template; JSON-ADR's superseded-by." ;
+  skos:inScheme dsr:DecisionSectionRoleScheme .
+
+# Extension policy: the scheme is open. A new concept, or a changed definition,
+# is a governed decision and a MINOR release, and dcterms:identifier names the
+# version that made it; a concept is never removed or re-used for another role.

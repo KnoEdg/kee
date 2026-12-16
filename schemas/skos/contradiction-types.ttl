@@ -6,7 +6,7 @@
 ccause:ContradictionCauseScheme
   a skos:ConceptScheme ;
   skos:prefLabel "KEE Contradiction Cause Scheme" ;
-  dcterms:identifier "kee-contradiction-cause-v0.9.2" ;
+  dcterms:identifier "kee-contradiction-cause-v0.14.0" ;
   dcterms:description "Governed open local vocabulary for common contradiction causes. Profiles may use other declared taxonomies; this scheme is not a closed conformance enumeration." .
 
 ccause:DirectContradiction a skos:Concept ; skos:prefLabel "Direct Contradiction" ; skos:definition "Two artifacts make incompatible claims within the same scope, context, and time frame." ; skos:exactMatch legacy:DirectContradiction ; skos:inScheme ccause:ContradictionCauseScheme .
@@ -17,6 +17,8 @@ ccause:EvidenceConflict a skos:Concept ; skos:prefLabel "Evidence Conflict" ; sk
 ccause:AuthorityConflict a skos:Concept ; skos:prefLabel "Authority Conflict" ; skos:definition "Artifacts conflict because different authorities make incompatible governance claims." ; skos:exactMatch legacy:AuthorityConflict ; skos:inScheme ccause:ContradictionCauseScheme .
 ccause:MethodConflict a skos:Concept ; skos:prefLabel "Method Conflict" ; skos:definition "Artifacts conflict because different methods, assumptions, or procedures produce incompatible results." ; skos:exactMatch legacy:MethodConflict ; skos:inScheme ccause:ContradictionCauseScheme .
 ccause:SemanticConflict a skos:Concept ; skos:prefLabel "Semantic Conflict" ; skos:definition "Artifacts conflict because terms, categories, or meanings are interpreted differently." ; skos:exactMatch legacy:SemanticConflict ; skos:inScheme ccause:ContradictionCauseScheme .
+ccause:CausePending a skos:Concept ; skos:prefLabel "Cause Pending" ; skos:definition "The cause of the apparent incompatibility is being examined, or its determination is deferred; the classification is expected to change." ; skos:inScheme ccause:ContradictionCauseScheme .
+ccause:CauseUndetermined a skos:Concept ; skos:prefLabel "Cause Undetermined" ; skos:definition "The cause of the apparent incompatibility was examined and could not be determined from the available evidence." ; skos:inScheme ccause:ContradictionCauseScheme .
 
 # Extension policy: the scheme is intentionally open. New shared KEE concepts
 # require the KEE-owned-term admission test; profile/domain concepts may use

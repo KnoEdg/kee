@@ -1,6 +1,6 @@
 # KEE
 
-**Knowledge, Epistemics & Eidos**
+**Knowledge, Epistemics & Entities**
 
 KEE is a governed profile family over PROV, SKOS, DCTerms, OWL-Time and SHACL for keeping knowledge understandable as it moves between people, organizations, software systems, and through time.
 
@@ -28,7 +28,7 @@ Expected: `Conforms: True`. The `-w --allow-infos` flags matter: KEE counts only
 
 **See it on real data**
 
-The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no v0.11.0 conformance claim for them.
+The [KEE NYC case study](https://knoedg.nyc/kee-nyc-case-study/) walks through supersession and contradiction in NYC open data. Its fixtures were created under an earlier baseline, and the page makes no conformance claim for them against this baseline.
 
 **Ask or contribute**
 
@@ -163,27 +163,27 @@ What standing should it currently have?
 
 KEE is therefore concerned not only with storing information, but with preserving enough context to understand how that information should be treated as knowledge.
 
-## What does Eidos mean?
+## What does Entities mean?
 
-Eidos is an old philosophical term associated with form, structure, or the recognizable character of something.
+In KEE, Entities covers both things such as documents, datasets and software, which are entities in PROV's sense, and the people and organizations responsible for them, which are agents in PROV's sense.
 
-In KEE, Eidos points toward the thing being described.
+KEE does not define what an entity is. It uses W3C PROV's definitions as PROV-O states them: `prov:Entity`, "a physical, digital, conceptual, or other kind of thing with some fixed aspects", and `prov:Agent`, "something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity" (https://www.w3.org/TR/prov-o/). PROV is the authority for both; KEE gives them no meaning of its own.
 
-Epistemics concerns how we know something about it.
+Epistemics concerns how we know something about them.
 
-Eidos concerns what the knowledge is about and how that thing is identified or structured.
+In the specification, the word also names a responsibility boundary, written the **Entity boundary** so that it is not read as a class: the part of KEE that governs how PROV and other established standards are composed for entity and agency concerns. The Entity boundary is not a class and not an ontology. Its name follows PROV on purpose: it reuses PROV's entity and agent, and PROV's way of recording who was responsible, unchanged, and what it adds is the rules on what must not be confused for them, such as a role, delegated authority, a credential and legal responsibility. To compare concepts across foundational ontologies, KEE refers to XwkOnt, the crosswalk ontology (https://github.com/xwkont/xwkont).
 
 KEE tries to keep these concerns connected without collapsing them into one another.
 
 A simple way to put it is:
 
-**Eidos concerns what we are talking about.**
+**Entities: what we are talking about.**
 
-**Epistemics concerns how we know what we say about it.**
+**Epistemics: how we know what we say about it.**
 
 ## Does KEE invent these ideas?
 
-Mostly, no.
+No.
 
 KEE deliberately follows a principle called **Prior Art First**.
 
@@ -200,6 +200,14 @@ That proposition remains open to testing.
 If existing frameworks can provide the same governed behavior without KEE, they should be preferred where appropriate.
 
 KEE should exist only where it provides useful discipline that is not already adequately supplied elsewhere.
+
+Three standards come closest. This is how KEE stands toward each:
+
+| Standard | What it already does, and KEE reuses | What KEE adds | Not yet shown |
+| --- | --- | --- | --- |
+| [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) | Describes datasets, their versions and their issue dates. KEE's crosswalks map an artifact whose provenance is tracked, its versions and its issue date to `dcat:Dataset` and DCAT's versioning and dates. | Rules that keep related things apart, such as publication time and creation time, and lifecycle and review states for a knowledge artifact. | Whether DCAT with PROV already gives the same governed behaviour without KEE. |
+| [RO-Crate 1.2](https://www.researchobject.org/ro-crate/specification/1.2/introduction.html) | Packages research data with metadata about its files, context and provenance. KEE cites it as prior art for package provenance. | Keeps the provenance of a claim apart from the provenance of the package that carries it. | KEE's own packaging, the KEEpack, is Experimental / Non-Normative until an independent producer and consumer show it works. |
+| [SHACL](https://www.w3.org/TR/shacl/) | Checks RDF data against shapes, which can be combined. Every KEE profile shape is a SHACL shape. | The distinctions that must hold across profiles (the seventeen non-collapse rules), each profile's status, and fixtures with the results a validator must give. | Two non-collapse rules, NC-03 and NC-06, cannot yet be shown in the data at this baseline. |
 
 ## What KEE does not decide
 
@@ -339,23 +347,27 @@ Full documentation index: [`docs/`](docs/). Conceptual overview and tree diagram
 
 ## Current release
 
-**KEE v0.11.0**
+**KEE v0.14.3**
 
-Status: **Published Normative Baseline**
+Status: **Normative Baseline**, released 2026-12-16. v0.12.0, v0.14.0, v0.14.1 and v0.14.2 were cut and not released; their content is carried by v0.14.3.
 
 What this release changed, and its SemVer classification, are recorded in the release history linked below.
 
 Current normative specification:
 
-[`docs/specs/KEE-Specification-v0.11.0.md`](docs/specs/KEE-Specification-v0.11.0.md)
+[`docs/specs/KEE-Specification-v0.14.3.md`](docs/specs/KEE-Specification-v0.14.3.md)
 
 Informative annex (the project's release-process text, moved out of the specification):
 
-[`docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md`](docs/specs/KEE-Specification-v0.11.0-release-governance-annex.md)
+[`docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md)
+
+Informative annex (the Entity Framework Specification, Annex B):
+
+[`docs/specs/KEE-Specification-v0.14.3-entity-annex.md`](docs/specs/KEE-Specification-v0.14.3-entity-annex.md)
 
 Public normative API:
 
-[`normative-api/v0.11.0.json`](normative-api/v0.11.0.json)
+[`normative-api/v0.14.3.json`](normative-api/v0.14.3.json)
 
 Release history:
 
@@ -397,7 +409,7 @@ curl -H 'Accept: text/turtle'        https://w3id.org/kee/   # vocab/kee.ttl
 curl -H 'Accept: application/ld+json' https://w3id.org/kee/   # context/kee-context.jsonld
 ```
 
-Which identifiers resolve to RDF is stated by the specification, Section 18.7, and this page claims no more than it does. As re-verified on 2026-10-12: the base identifier content-negotiates as shown above; the artifact and confidence namespaces, the five profile-specific lifecycle namespaces and the two local vocabulary namespaces that v0.10.0 carried each resolve to their published SKOS concept scheme by one unconditional redirect, whatever media type is requested; those RDF documents are served under `text/plain`, so parse them as Turtle on the strength of the published format rather than of the served media type; the generic `https://w3id.org/kee/lifecycle` namespace and the profile identifiers (`https://w3id.org/kee/profile`) redirect to human-readable pages of this repository; and the three namespaces added at v0.11.0 (`https://w3id.org/kee/lifecycle/governance-record`, `https://w3id.org/kee/vocab/query-time-dimension` and `https://w3id.org/kee/vocab/retrieval-eligibility`) are registration pending and do not resolve. A consumer needing a machine-readable definition for a namespace that does not resolve to RDF reads the corresponding SKOS scheme or shape graph from this repository directly.
+Which identifiers resolve to RDF is stated by the specification, Section 18.7, and this page claims no more than it does. As re-verified on 2026-10-12: the base identifier content-negotiates as shown above; the artifact and confidence namespaces, the five profile-specific lifecycle namespaces and the two local vocabulary namespaces that v0.10.0 carried each resolve to their published SKOS concept scheme by one unconditional redirect, whatever media type is requested; those RDF documents are served under `text/plain`, so parse them as Turtle on the strength of the published format rather than of the served media type; the generic `https://w3id.org/kee/lifecycle` namespace and the profile identifiers (`https://w3id.org/kee/profile`) redirect to human-readable pages of this repository; and the three namespaces added at v0.11.0 (`https://w3id.org/kee/lifecycle/governance-record`, `https://w3id.org/kee/vocab/query-time-dimension` and `https://w3id.org/kee/vocab/retrieval-eligibility`) are registration pending and do not resolve (re-checked on 2026-10-21). The decision-section-role namespace added at v0.14.0 (`https://w3id.org/kee/vocab/decision-section-role`) has no redirect requested yet. A consumer needing a machine-readable definition for a namespace that does not resolve to RDF reads the corresponding SKOS scheme or shape graph from this repository directly.
 
 The identifiers redirect to this repository's default branch, so they serve the current published artifact rather than a pinned version. Cite a release when you need a fixed one.
 

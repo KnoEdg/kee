@@ -1,0 +1,53 @@
+@prefix ex: <https://example.org/kee/test/> .
+@prefix kee: <https://w3id.org/kee#> .
+@prefix profile: <https://w3id.org/kee/profile#> .
+@prefix alife: <https://w3id.org/kee/lifecycle/assertion#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Tolerated-warning fixture for shacl/assertion-metadata-profile.ttl composed
+# with shacl/lifecycle-status-constraints.ttl.
+# Expected result: conforms, and only because of the severity policy.
+#
+# The record is in canonical new-write form except for its kee:lifecycleState,
+# which is an IRI in the Assertion lifecycle namespace, the default scheme for
+# the managed unit's lifecycle on this slot (Section 16.4), that the scheme
+# does not define: `alife:Invented` (schemas/skos/assertion-lifecycle.ttl has
+# Proposed, Normal, Deprecated, Superseded, Rejected, Withdrawn and Archived).
+# Nothing else mints in that namespace, so the value is an error by
+# construction. The profile shape's membership guard reports it at
+# sh:Warning, so `sh:conforms` is true under the severity policy described in
+# shacl/README.md and false without it. The composed lifecycle-axis guard
+# reports nothing here: the value is neither generic nor a kee# pseudo-term.
+# The profile is Accepted / Normative: the guard rejects nothing, and no
+# rejecting version is scheduled.
+
+ex:assertion-metadata-invented-001
+    a kee:AssertionMetadataRecord ;
+    rdfs:label "Assertion metadata fixture with an invented lifecycle state"@en ;
+    kee:managedAssertionUnit ex:assertion-unit-test ;
+    kee:assertionContent ex:assertion-unit-test ;
+    kee:lifecycleState alife:Invented ;
+    dcterms:conformsTo profile:AssertionMetadataProfile ;
+    kee:scope ex:scope-test ;
+    kee:context ex:context-test ;
+    prov:wasAttributedTo ex:agent-test ;
+    prov:wasGeneratedBy ex:asserting-activity-test ;
+    prov:generatedAtTime "2026-10-13T11:00:00Z"^^xsd:dateTime ;
+    dcterms:valid "2026-10-13T10:55:00Z"^^xsd:dateTime ;
+    dcterms:source ex:source-test .
+
+ex:asserting-activity-test
+    a prov:Activity ;
+    prov:wasAssociatedWith ex:agent-test ;
+    prov:startedAtTime "2026-10-13T10:59:30Z"^^xsd:dateTime ;
+    prov:endedAtTime "2026-10-13T11:00:00Z"^^xsd:dateTime .
+
+ex:assertion-unit-test a prov:Entity ; rdfs:label "Test managed assertion unit"@en .
+ex:agent-test a prov:Agent ; rdfs:label "Test agent"@en .
+ex:scope-test a skos:Concept ; skos:prefLabel "Test scope"@en .
+ex:context-test a skos:Concept ; skos:prefLabel "Test context"@en .
+ex:source-test a prov:Entity ; rdfs:label "Test source"@en .

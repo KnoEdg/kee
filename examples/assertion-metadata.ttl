@@ -18,7 +18,7 @@
 # kee:artifactType, or the generic https://w3id.org/kee/lifecycle# namespace). It is
 # compatibility evidence, not canonical new-write guidance. Canonical new writes
 # use dcterms:conformsTo, dcterms:type, and the profile-specific lifecycle
-# namespaces named in docs/specs/KEE-Specification-v0.11.0.md Sections 8-9.
+# namespaces named in docs/specs/KEE-Specification-v0.14.3.md Sections 8-9.
 # Run `kee normalize --rewrite-safe examples/<file>` to see the safe carrier
 # rewrites and the remaining unsafe legacy surfaces.
 #
