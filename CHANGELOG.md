@@ -11,7 +11,7 @@ This changelog is informative release guidance. Normative force remains in the p
 Published specification: [`docs/specs/KEE-Specification-v0.14.3.md`](docs/specs/KEE-Specification-v0.14.3.md), with its informative annexes [`docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md) (Annex A) and [`docs/specs/KEE-Specification-v0.14.3-entity-annex.md`](docs/specs/KEE-Specification-v0.14.3-entity-annex.md) (Annex B).
 Published public API: [`normative-api/v0.14.3.json`](normative-api/v0.14.3.json).
 
-MINOR release relative to v0.11.0, the last public release. Versions 0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut and not released, and 0.13.0 named an experiment that was closed without a release, so none of those numbers is published; this release carries their content. 0.14.1 and 0.14.2 were each replaced before release, after a review of this publication pull request; relative to them, this release changes no requirement, term, Capability Level, shape or profile status.
+MINOR release relative to v0.11.0, the last public release. Versions 0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut and not released, and 0.13.0 named an experiment that was closed without a release, so none of those numbers is published; this release carries their content. 0.14.1 and 0.14.2 were each replaced before release, after a review of this publication pull request; relative to them, this release changes no requirement, term, Capability Level or profile status.
 
 ### Conformance-behaviour changes relative to v0.11.0
 
