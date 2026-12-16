@@ -347,27 +347,27 @@ Full documentation index: [`docs/`](docs/). Conceptual overview and tree diagram
 
 ## Current release
 
-**KEE v0.14.2**
+**KEE v0.14.3**
 
-Status: **Normative Baseline**, released 2026-12-16. v0.12.0, v0.14.0 and v0.14.1 were cut and not released; their content is carried by v0.14.2.
+Status: **Normative Baseline**, released 2026-12-16. v0.12.0, v0.14.0, v0.14.1 and v0.14.2 were cut and not released; their content is carried by v0.14.3.
 
 What this release changed, and its SemVer classification, are recorded in the release history linked below.
 
 Current normative specification:
 
-[`docs/specs/KEE-Specification-v0.14.2.md`](docs/specs/KEE-Specification-v0.14.2.md)
+[`docs/specs/KEE-Specification-v0.14.3.md`](docs/specs/KEE-Specification-v0.14.3.md)
 
 Informative annex (the project's release-process text, moved out of the specification):
 
-[`docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md)
+[`docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md`](docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md)
 
 Informative annex (the Entity Framework Specification, Annex B):
 
-[`docs/specs/KEE-Specification-v0.14.2-entity-annex.md`](docs/specs/KEE-Specification-v0.14.2-entity-annex.md)
+[`docs/specs/KEE-Specification-v0.14.3-entity-annex.md`](docs/specs/KEE-Specification-v0.14.3-entity-annex.md)
 
 Public normative API:
 
-[`normative-api/v0.14.2.json`](normative-api/v0.14.2.json)
+[`normative-api/v0.14.3.json`](normative-api/v0.14.3.json)
 
 Release history:
 

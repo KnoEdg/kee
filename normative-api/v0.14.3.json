@@ -1,7 +1,7 @@
 {
-  "version": "0.14.2",
-  "specification": "docs/specs/KEE-Specification-v0.14.2.md",
-  "supersedesCurrentVersionIdentifier": "0.14.1",
+  "version": "0.14.3",
+  "specification": "docs/specs/KEE-Specification-v0.14.3.md",
+  "supersedesCurrentVersionIdentifier": "0.14.2",
   "changeType": "MINOR",
   "changeTypeRelativeTo": "0.11.0",
   "previousPublicRelease": "0.11.0",
@@ -9,9 +9,10 @@
     "versions": [
       "0.12.0",
       "0.14.0",
-      "0.14.1"
+      "0.14.1",
+      "0.14.2"
     ],
-    "note": "0.12.0, 0.14.0 and 0.14.1 were cut as release candidates and not released. 0.14.2 is the first public release since 0.11.0 and carries their changes, listed below with the version each was first cut in. Relative to 0.14.1, 0.14.2 changes no requirement, term, Capability Level or profile status; it corrects the Decision shape's node-kind check, the Governance Transition status labels, the Promotion composition command and the public-API standing in this manifest, states the Contradiction Records comparison and absence rules in Section 10, and defines in Section 15.7 the independence the Governance Transition promotion relies on, whose evidence Section 19 states is not public."
+    "note": "0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut as release candidates and not released. 0.14.3 is the first public release since 0.11.0 and carries their changes, listed below with the version each was first cut in. Relative to 0.14.2, 0.14.3 changes no requirement, term, Capability Level, shape or profile status; it names the Governance Transition Profile, not the core contract, as the owner of record of its terms for an implementation that claims it, and states in Section 19 a second evidence record of what the promoted profile's producer executes. Relative to 0.14.1, 0.14.2 changed no requirement, term, Capability Level or profile status; it corrected the Decision shape's node-kind check, the Governance Transition status labels, the Promotion composition command and the public-API standing in this manifest, states the Contradiction Records comparison and absence rules in Section 10, and defines in Section 15.7 the independence the Governance Transition promotion relies on, whose evidence Section 19 states is not public."
   },
   "normativeChange": true,
   "implementationChangeRequired": true,
@@ -155,20 +156,20 @@
     "KEEpack Experimental / Non-Normative pending independent producer/consumer evidence",
     "whether the lifecycle slot of an Accepted / Normative profile will ever reject a value its reporting-only constraints report is undecided, for Assertion Metadata, Scientific Claim and Software Engineering; no rejecting version is named",
     "the Governance Transition Profile is promoted on limited evidence: one producer offered by the project as independent, one narrow corpus, no negative case from outside the reference validator, and the non-RDF equivalence question still open; the evidence is not public (Section 19)",
-    "resolution results are those re-checked 2026-10-21 and verified 2026-10-12 (Section 18.7); none was re-checked for 0.14.0, 0.14.1 or 0.14.2; the decision-section-role namespace and the 0.12.0, 0.14.0, 0.14.1 and 0.14.2 version identifiers have no redirect rule; durable persistence of any resolving identifier is not established",
+    "resolution results are those re-checked 2026-10-21 and verified 2026-10-12 (Section 18.7); none was re-checked for 0.14.0, 0.14.1, 0.14.2 or 0.14.3; the decision-section-role namespace and the 0.12.0, 0.14.0, 0.14.1, 0.14.2 and 0.14.3 version identifiers have no redirect rule; durable persistence of any resolving identifier is not established",
     "the two contradiction-cause values and the EARL comparison pattern rest on one downstream consumer of the same steward; the decision-section-role scheme likewise"
   ],
   "status": "Public normative API snapshot of a cut baseline; whether it is released to the public is recorded in the changelog",
   "publishedSurfaces": {
-    "specification": "docs/specs/KEE-Specification-v0.14.2.md",
+    "specification": "docs/specs/KEE-Specification-v0.14.3.md",
     "termDeclarations": "vocab/kee.ttl",
     "shapeGraphs": "shacl/",
     "conceptSchemes": "schemas/skos/",
     "jsonSchemas": "schemas/json-schema/",
     "jsonLdContext": "context/kee-context.jsonld",
     "profileStatus": "docs/profiles/README.md",
-    "informativeAnnex": "docs/specs/KEE-Specification-v0.14.2-release-governance-annex.md",
-    "entityAnnex": "docs/specs/KEE-Specification-v0.14.2-entity-annex.md",
+    "informativeAnnex": "docs/specs/KEE-Specification-v0.14.3-release-governance-annex.md",
+    "entityAnnex": "docs/specs/KEE-Specification-v0.14.3-entity-annex.md",
     "vocabularyAnnex": "docs/vocabulary.md"
   },
   "shapeContractVersion": "0.14.2",
@@ -191,11 +192,11 @@
         "lastDualReadVersion": "0.11.0",
         "firstRejectingVersion": "0.12.0",
         "severityFromFirstRejectingVersion": "sh:Violation",
-        "firstPublicRejectingRelease": "0.14.2",
-        "note": "0.12.0, the first rejecting version on the published schedule, was cut and not released, and so were 0.14.0 and 0.14.1, so 0.14.2 is the first public release that rejects"
+        "firstPublicRejectingRelease": "0.14.3",
+        "note": "0.12.0, the first rejecting version on the published schedule, was cut and not released, and so were 0.14.0, 0.14.1 and 0.14.2, so 0.14.3 is the first public release that rejects"
       },
       "owningProfile": "Governance Transition (owner); Contradiction Records, Authority and Delegation, Lifecycle Crosswalk (adopting)",
-      "owningProfileStatus": "Governance Transition: Accepted / Normative (cut at 0.12.0, first released at 0.14.2); the other three: Draft / Non-Normative",
+      "owningProfileStatus": "Governance Transition: Accepted / Normative (cut at 0.12.0, first released at 0.14.3); the other three: Draft / Non-Normative",
       "excludedFromPublicAPI": false,
       "excludedFromPublicAPIByProfile": {
         "governance-transition": false,
@@ -208,7 +209,7 @@
       "negativeCase": {
         "conformedUnder": "0.10.0",
         "conformsUnder": "0.11.0, reported at sh:Warning",
-        "doesNotConformUnder": "0.14.2, the first public release that rejects (0.12.0, 0.14.0 and 0.14.1 were cut and not released)",
+        "doesNotConformUnder": "0.14.3, the first public release that rejects (0.12.0, 0.14.0, 0.14.1 and 0.14.2 were cut and not released)",
         "case": "a record of one of the four classes whose kee:lifecycleState is a generic https://w3id.org/kee/lifecycle# value rather than Proposed, Accepted, Rejected, Withdrawn or Superseded"
       },
       "migrationObligation": "Implementations claiming any of the four profiles write the review status of a governance record from the governance-record review-status scheme; a generic value was reported at 0.11.0 and is rejected from this release. No generic value maps to a scheme concept.",
@@ -224,7 +225,7 @@
       "owningProfile": "Governance Transition",
       "owningProfileStatus": "Accepted / Normative",
       "excludedFromPublicAPI": false,
-      "evidence": "evidence offered by the project under Section 15.7, second clause: one implementation whose evidence record shows that it imports and shares none of the KEE reference implementation's code; limits stated in Section 19 and Annex A, Section A.10, item 8",
+      "evidence": "evidence offered by the project under Section 15.7, second clause: one implementation whose evidence records show that it imports, executes and copies none of the KEE reference implementation's code; limits stated in Section 19 and Annex A, Section A.10, item 8",
       "rejects": "nothing: the profile binds only an implementation that claims it, and no data conformed to it as an Accepted / Normative profile under 0.11.0",
       "classification": "MINOR: an addition to the public normative API (a profile entering it); no data that conformed under 0.11.0 stops conforming",
       "negativeCase": {
@@ -253,7 +254,7 @@
       "classification": "MINOR-compatible because the shapes report and reject nothing: no conformance outcome changes and the profiles' public contracts are unchanged",
       "negativeCase": {
         "conformedUnder": "0.11.0",
-        "conformsUnder": "0.14.2, reported at sh:Warning",
+        "conformsUnder": "0.14.3, reported at sh:Warning",
         "doesNotConformUnder": "not scheduled",
         "case": "a record whose kee:lifecycleState is an IRI in the profile's own lifecycle namespace that its scheme does not define, or an IRI outside the KEE lifecycle namespaces"
       },
